@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Studio — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Manage Daily News, Studio Blogs, Page SEO, Tools Overview, and Backup Data for The Creative Touch &amp; Co." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-light: #fbfaf6;
+      --bg-sage: #eef2e6;
+      --text-dark: #2d2a26;
+      --text-muted: #646058;
+      --border-light: rgba(85, 93, 66, 0.16);
+      --shadow-sm: 0 6px 20px rgba(45, 42, 38, 0.06);
+      --shadow-md: 0 18px 42px rgba(45, 42, 38, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #eef2e6 0%, #dce4cc 100%);
+      color: var(--text-dark);
+      padding: 34px 0 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(85, 93, 66, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: #5c574f; max-width: 720px; margin: 0 auto; font-size: 0.92rem; }
+
+    .main { flex: 1; padding: 28px 0 56px; }
+
+    /* Login Gate */
+    .gate-card {
+      max-width: 440px;
+      margin: 24px auto;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .gate-card h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .gate-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px; }
+
+    /* Admin Tabs */
+    .admin-shell { display: none; }
+    .admin-shell.unlocked { display: block; }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #eef2e6;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+    }
+    .admin-tab {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #5c574f;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-tab.active { background: var(--primary); color: #fbfaf6; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; color: #2d2a26; }
+
+    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .fg label { font-size: 0.78rem; font-weight: 700; color: #3e4630; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: #fafafa;
+      font-family: inherit;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn {
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fbfaf6; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #ffffff; color: var(--text-dark); border: 1.5px solid rgba(85, 93, 66, 0.28); }
+    .btn-outline:hover { background: #eef2e6; }
+    .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 12px; font-size: 0.76rem; }
+
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .list-row {
+      background: #fbfaf6;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .list-row strong { display: block; font-size: 0.9rem; color: #2d2a26; }
+    .list-row small { display: block; font-size: 0.76rem; color: #646058; margin-top: 2px; }
+
+    .tools-overview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tool-mini {
+      background: #fbfaf6;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-mini:hover { border-color: var(--primary); background: #eef2e6; }
+    .badge-live {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dce4cc;
+      color: #3e4630;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .tools-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .tools-overview { grid-template-columns: 1fr; }
+    }
+    html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  </style>
+</head>
+<body>
+  <header></header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-pill">Studio Management &bull; Client-Side Control</span>
+      <h1>Admin Control <span style="color:#555d42;">Studio</span></h1>
+      <p>
+        Publish Daily News &amp; Studio Blogs, manage SEO titles &amp; descriptions for every page, inspect Invoice History, and export/import site data.
+      </p>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <!-- PASSCODE GATE -->
+      <div class="gate-card" id="adminGate">
+        <h2>Admin Studio Login</h2>
+        <p>Enter your Admin Passcode to manage site content and SEO (default PIN: <strong>2015</strong>).</p>
+        <div class="fg" style="text-align:left;">
+          <label for="pinInput">Admin Passcode</label>
+          <input type="password" id="pinInput" placeholder="Enter PIN (default: 2015)" />
+        </div>
+        <button type="button" class="btn btn-primary" id="unlockBtn" style="width:100%;justify-content:center;">Unlock Admin Studio</button>
+        <div id="gateErr" style="color:#b91c1c;font-size:0.8rem;font-weight:700;margin-top:8px;"></div>
+      </div>
+
+      <!-- ADMIN WORKSPACE -->
+      <div class="admin-shell" id="adminShell">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="news">Daily News</button>
+          <button type="button" class="admin-tab" data-tab="blogs">Studio Blogs</button>
+          <button type="button" class="admin-tab" data-tab="seo">Page SEO Manager</button>
+          <button type="button" class="admin-tab" data-tab="tools">All Tools &amp; Invoices</button>
+          <button type="button" class="admin-tab" data-tab="backup">Backup &amp; Security</button>
+        </div>
+
+        <!-- NEWS PANEL -->
+        <div class="panel active" id="panel-news">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Publish Daily News</h3>
+              <div class="fg">
+                <label for="newsHeadline">Headline *</label>
+                <input type="text" id="newsHeadline" placeholder="e.g. Festive Bulk Printing Offer Live" />
+              </div>
+              <div class="fg">
+                <label for="newsTag">Badge Tag</label>
+                <input type="text" id="newsTag" placeholder="e.g. Studio Update / New Tool" />
+              </div>
+              <div class="fg">
+                <label for="newsDate">Date</label>
+                <input type="date" id="newsDate" />
+              </div>
+              <div class="fg">
+                <label for="newsDetails">Details *</label>
+                <textarea id="newsDetails" rows="3" placeholder="Write news announcement details..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary" id="addNewsBtn">Publish News</button>
+            </div>
+            <div class="card">
+              <h3>Published News (<span id="newsCount">0</span>)</h3>
+              <div class="item-list" id="newsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOGS PANEL -->
+        <div class="panel" id="panel-blogs">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Publish Studio Blog</h3>
+              <div class="fg">
+                <label for="blogTitle">Blog Title *</label>
+                <input type="text" id="blogTitle" placeholder="e.g. How to Choose Visiting Card Paper GSM" />
+              </div>
+              <div class="fg">
+                <label for="blogCat">Category</label>
+                <input type="text" id="blogCat" placeholder="e.g. Printing & Design" />
+              </div>
+              <div class="fg">
+                <label for="blogDate">Date</label>
+                <input type="date" id="blogDate" />
+              </div>
+              <div class="fg">
+                <label for="blogImg">Cover Image URL / Filename</label>
+                <input type="text" id="blogImg" placeholder="e.g. catalog-poster.jpg" />
+              </div>
+              <div class="fg">
+                <label for="blogSummary">Summary *</label>
+                <textarea id="blogSummary" rows="2" placeholder="Short summary shown on landing page..."></textarea>
+              </div>
+              <div class="fg">
+                <label for="blogBody">Full Article Content</label>
+                <textarea id="blogBody" rows="4" placeholder="Full article paragraphs..."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary" id="addBlogBtn">Publish Blog Post</button>
+            </div>
+            <div class="card">
+              <h3>Published Blogs (<span id="blogCount">0</span>)</h3>
+              <div class="item-list" id="blogList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO PANEL -->
+        <div class="panel" id="panel-seo">
+          <div class="card" style="max-width:760px;">
+            <h3>Site-Wide Page SEO Override</h3>
+            <div class="fg">
+              <label for="seoPage">Select Page</label>
+              <select id="seoPage">
+                <option value="index.html">index.html (Landing Page)</option>
+                <option value="tools.html">tools.html (Our Free Tools Hub)</option>
+                <option value="mock-test.html">mock-test.html (Free Mock Test)</option>
+                <option value="pdf-tools.html">pdf-tools.html (PDF Converter Suite)</option>
+                <option value="image-tools.html">image-tools.html (Image Converter Suite)</option>
+                <option value="cv-maker.html">cv-maker.html (Free CV Maker)</option>
+                <option value="invoice-generator.html">invoice-generator.html (Free Invoice Generator)</option>
+                <option value="photo-to-sketch.html">photo-to-sketch.html (Photo JPG to Sketch)</option>
+                <option value="prescription-reader.html">prescription-reader.html (Handwriting &amp; Rx Reader)</option>
+                <option value="sitemap-generator.html">sitemap-generator.html (Sitemap XML Generator)</option>
+                <option value="seo-checker.html">seo-checker.html (Free SEO Checker)</option>
+                <option value="qr-generator.html">qr-generator.html (Free QR Code Generator)</option>
+                <option value="blog.html">blog.html (Blog Reader)</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="seoTitle">Custom Page Title (&lt;title&gt;)</label>
+              <input type="text" id="seoTitle" placeholder="Leave empty to use default page title" />
+            </div>
+            <div class="fg">
+              <label for="seoDesc">Custom Meta Description</label>
+              <textarea id="seoDesc" rows="3" placeholder="Leave empty to use default meta description"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="saveSeoBtn">Save Page SEO</button>
+              <button type="button" class="btn btn-outline" id="clearSeoBtn">Reset Page SEO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALL TOOLS & INVOICES PANEL -->
+        <div class="panel" id="panel-tools">
+          <div class="card" style="margin-bottom:20px;">
+            <h3>All Active Free Web Tools (11 Suites)</h3>
+            <div class="tools-overview" id="toolsOverviewGrid"></div>
+          </div>
+          <div class="card">
+            <h3>Saved Invoice History (<span id="invHistCount">0</span>)</h3>
+            <div class="item-list" id="invHistList"></div>
+          </div>
+        </div>
+
+        <!-- BACKUP & SECURITY PANEL -->
+        <div class="panel" id="panel-backup">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Export / Import Admin Data (JSON)</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
+                Download a backup of all published News, Blogs, and SEO overrides stored in <code>tct_admin_data_v1</code>, or restore from a JSON file.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="exportJsonBtn">Download Backup JSON</button>
+                <label class="btn btn-outline" style="cursor:pointer;">
+                  Import JSON <input type="file" id="importJsonInput" accept="application/json" hidden />
+                </label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Change Admin Passcode</h3>
+              <div class="fg">
+                <label for="newPinInput">New Admin PIN</label>
+                <input type="password" id="newPinInput" placeholder="Enter new PIN (min 4 chars)" />
+              </div>
+              <button type="button" class="btn btn-primary" id="savePinBtn">Update PIN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer></footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "tct_admin_data_v1";
+      const PIN_KEY = "tct_admin_pin_v1";
+      const el = (id) => document.getElementById(id);
+
+      const ALL_TOOLS = [
+        ["tools.html", "All Free Tools Hub"],
+        ["mock-test.html", "Free Mock Test (Class 1–12)"],
+        ["pdf-tools.html", "PDF Converter Suite"],
+        ["image-tools.html", "Image Converter Suite"],
+        ["cv-maker.html", "Free CV Maker"],
+        ["invoice-generator.html", "Free Invoice Generator (GST/Non-GST)"],
+        ["photo-to-sketch.html", "Photo JPG to Sketch"],
+        ["prescription-reader.html", "Handwriting & Rx Reader"],
+        ["sitemap-generator.html", "Sitemap XML Generator"],
+        ["seo-checker.html", "Free SEO Checker"],
+        ["qr-generator.html", "Free QR Code Generator"]
+      ];
+
+      function getAdminData() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"news":[],"blogs":[],"seo":{}}');
+        } catch {
+          return { news: [], blogs: [], seo: {} };
+        }
+      }
+
+      function saveAdminData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      el("newsDate").value = todayStr;
+      el("blogDate").value = todayStr;
+
+      function unlock() {
+        el("adminGate").style.display = "none";
+        el("adminShell").classList.add("unlocked");
+        sessionStorage.setItem("tct_admin_unlocked", "1");
+        renderAll();
+      }
+
+      if (sessionStorage.getItem("tct_admin_unlocked") === "1") {
+        unlock();
+      }
+
+      el("unlockBtn").addEventListener("click", () => {
+        const expected = localStorage.getItem(PIN_KEY) || "2015";
+        if (el("pinInput").value.trim() === expected) {
+          el("gateErr").textContent = "";
+          unlock();
+        } else {
+          el("gateErr").textContent = "Incorrect passcode. Default PIN is 2015.";
+        }
+      });
+      el("pinInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") el("unlockBtn").click();
+      });
+
+      document.querySelectorAll(".admin-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".admin-tab").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          el("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      function renderAll() {
+        const data = getAdminData();
+        data.news = data.news || [];
+        data.blogs = data.blogs || [];
+        data.seo = data.seo || {};
+
+        el("newsCount").textContent = data.news.length;
+        el("newsList").innerHTML = data.news.length
+          ? data.news.map((n, idx) => `
+              <div class="list-row">
+                <div>
+                  <strong>${n.headline}</strong>
+                  <small>${n.tag || "Daily News"} &bull; ${n.date || ""}</small>
+                </div>
+                <button type="button" class="btn btn-danger" data-del-news="${idx}">Delete</button>
+              </div>
+            `).join("")
+          : '<div class="list-row"><small>No custom news published yet. Default studio news is active.</small></div>';
+
+        el("blogCount").textContent = data.blogs.length;
+        el("blogList").innerHTML = data.blogs.length
+          ? data.blogs.map((b, idx) => `
+              <div class="list-row">
+                <div>
+                  <strong>${b.title}</strong>
+                  <small>${b.category || "Blog"} &bull; ${b.date || ""}</small>
+                </div>
+                <button type="button" class="btn btn-danger" data-del-blog="${idx}">Delete</button>
+              </div>
+            `).join("")
+          : '<div class="list-row"><small>No custom blogs published yet. Default studio blogs are active.</small></div>';
+
+        el("newsList").querySelectorAll("[data-del-news]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            data.news.splice(Number(btn.dataset.delNews), 1);
+            saveAdminData(data);
+            renderAll();
+          });
+        });
+
+        el("blogList").querySelectorAll("[data-del-blog]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            data.blogs.splice(Number(btn.dataset.delBlog), 1);
+            saveAdminData(data);
+            renderAll();
+          });
+        });
+
+        // Load SEO fields for selected page
+        const pg = el("seoPage").value;
+        el("seoTitle").value = (data.seo[pg] && data.seo[pg].title) || "";
+        el("seoDesc").value = (data.seo[pg] && data.seo[pg].desc) || "";
+
+        // Render tools overview
+        el("toolsOverviewGrid").innerHTML = ALL_TOOLS.map(([href, name]) => `
+          <a class="tool-mini" href="${href}">
+            <strong style="font-size:0.84rem;">${name}</strong>
+            <span class="badge-live">Live</span>
+          </a>
+        `).join("");
+
+        // Render invoice history
+        try {
+          const hist = JSON.parse(localStorage.getItem("ct_invoice_history") || "[]");
+          el("invHistCount").textContent = hist.length;
+          el("invHistList").innerHTML = hist.length
+            ? hist.slice().reverse().map((h) => `
+                <div class="list-row">
+                  <div>
+                    <strong>${h.invNo || "Invoice"} (${h.mode || "GST"})</strong>
+                    <small>${h.buyerName || "Customer"} &bull; ${h.invDate || ""}</small>
+                  </div>
+                </div>
+              `).join("")
+            : '<div class="list-row"><small>No saved invoices yet. Use "Save &amp; Create Next" in Free Invoice Generator.</small></div>';
+        } catch {}
+      }
+
+      el("addNewsBtn").addEventListener("click", () => {
+        const headline = el("newsHeadline").value.trim();
+        const details = el("newsDetails").value.trim();
+        if (!headline || !details) return alert("Please enter both Headline and Details.");
+        const data = getAdminData();
+        data.news = data.news || [];
+        data.news.unshift({
+          id: "news-" + Date.now(),
+          headline,
+          tag: el("newsTag").value.trim() || "Daily News",
+          date: el("newsDate").value || todayStr,
+          details
+        });
+        saveAdminData(data);
+        el("newsHeadline").value = "";
+        el("newsDetails").value = "";
+        renderAll();
+      });
+
+      el("addBlogBtn").addEventListener("click", () => {
+        const title = el("blogTitle").value.trim();
+        const summary = el("blogSummary").value.trim();
+        if (!title || !summary) return alert("Please enter both Blog Title and Summary.");
+        const data = getAdminData();
+        data.blogs = data.blogs || [];
+        data.blogs.unshift({
+          id: "blog-" + Date.now(),
+          title,
+          category: el("blogCat").value.trim() || "Studio Blog",
+          date: el("blogDate").value || todayStr,
+          image: el("blogImg").value.trim() || "catalog-poster.jpg",
+          summary,
+          body: el("blogBody").value.trim() || summary
+        });
+        saveAdminData(data);
+        el("blogTitle").value = "";
+        el("blogSummary").value = "";
+        el("blogBody").value = "";
+        renderAll();
+      });
+
+      el("seoPage").addEventListener("change", renderAll);
+
+      el("saveSeoBtn").addEventListener("click", () => {
+        const data = getAdminData();
+        data.seo = data.seo || {};
+        const pg = el("seoPage").value;
+        data.seo[pg] = {
+          title: el("seoTitle").value.trim(),
+          desc: el("seoDesc").value.trim()
+        };
+        saveAdminData(data);
+        el("saveSeoBtn").textContent = "Saved!";
+        setTimeout(() => { el("saveSeoBtn").textContent = "Save Page SEO"; }, 1400);
+      });
+
+      el("clearSeoBtn").addEventListener("click", () => {
+        const data = getAdminData();
+        if (data.seo) delete data.seo[el("seoPage").value];
+        saveAdminData(data);
+        renderAll();
+      });
+
+      el("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(getAdminData(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "tct-admin-backup.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      el("importJsonInput").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            saveAdminData(parsed);
+            renderAll();
+            alert("Backup imported successfully!");
+          } catch {
+            alert("Invalid JSON backup file.");
+          }
+        };
+        r.readAsText(f);
+      });
+
+      el("savePinBtn").addEventListener("click", () => {
+        const p = el("newPinInput").value.trim();
+        if (p.length < 4) return alert("PIN must be at least 4 characters.");
+        localStorage.setItem(PIN_KEY, p);
+        el("newPinInput").value = "";
+        el("savePinBtn").textContent = "PIN Updated!";
+        setTimeout(() => { el("savePinBtn").textContent = "Update PIN"; }, 1400);
+      });
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

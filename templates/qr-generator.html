@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free QR Code Generator — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Generate custom high-resolution QR codes for URLs, WhatsApp, Wi-Fi, Email, Phone, and Text — download print-ready PNG &amp; SVG free in your browser." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-dark: #000000;
+      --bg-charcoal: #18181b;
+      --bg-light: #fbfaf6;
+      --text-dark: #2d2a26;
+      --text-muted: #52525b;
+      --border-light: rgba(24, 24, 27, 0.1);
+      --shadow-sm: 0 6px 20px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 18px 42px rgba(24, 24, 27, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .topbar-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+    }
+    .nav-pills a {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #3f3f46;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pills a:hover { color: #000000; background: #ffffff; }
+    .nav-pills a.active { background: var(--primary); color: #fbfaf6; font-weight: 700; }
+    .cta-btn {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--accent);
+      color: #fbfaf6;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(85, 93, 66, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: var(--primary); transform: translateY(-2px); }
+
+    /* Hero */
+    .qr-hero {
+      background: radial-gradient(circle at top right, rgba(107, 116, 84, 0.22), transparent 46%), var(--bg-dark);
+      color: #ffffff;
+      padding: 46px 0 60px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .qr-hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); font-weight: 800; margin-bottom: 10px; }
+    .qr-hero p { color: #d4d4d8; max-width: 680px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* Workspace */
+    .qr-main { margin-top: -26px; padding-bottom: 68px; flex: 1; }
+    .qr-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .type-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+    .type-btn {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #fbfaf6;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .type-btn.active, .type-btn:hover {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--primary);
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(24, 24, 27, 0.14);
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fafafa;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(107, 116, 84, 0.22);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      border-radius: 12px;
+      background: #fafafa;
+    }
+    .color-row input[type="color"] {
+      width: 34px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .preset-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      background: #fbfaf6;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--primary); background: #f5f2eb; }
+
+    /* Preview Pane */
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      position: sticky;
+      top: 96px;
+    }
+    .qr-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fbfaf6;
+      border: 1px solid var(--border-light);
+      margin: 14px 0 18px;
+      max-width: 100%;
+    }
+    #qrCanvas {
+      max-width: 240px;
+      max-height: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .dl-stack { display: flex; flex-direction: column; gap: 10px; }
+    .btn-main {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--primary);
+      background: var(--accent);
+      color: #000000;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-main:hover { background: var(--primary); transform: translateY(-2px); }
+    .btn-sec {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(24, 24, 27, 0.16);
+      background: #18181b;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-sec:hover { background: #000000; color: #6b7454; }
+
+    footer {
+      background: var(--bg-dark);
+      color: #a1a1aa;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .footer-brand {
+      height: 70px;
+      width: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(73%) sepia(88%) saturate(1100%) hue-rotate(5deg) brightness(102%) contrast(102%);
+    }
+
+    @media (max-width: 900px) {
+      .qr-workspace { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .nav-pills { display: none; }
+    }
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    /* Global Century Gothic */
+  html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html#top" class="brand" aria-label="The Creative Touch Home">
+        <img src="logo.png" alt="The Creative Touch &amp; Co." />
+      </a>
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="cv-maker.html">CV Maker</a>
+        <a href="index.html#blogs-news">Blogs &amp; News</a>
+        <a href="pdf-tools.html">PDF Converter</a>
+        <a href="image-tools.html">Image Converter</a>
+        <a href="tools.html" class="active">More Free Tools</a>
+      </nav>
+      <a href="tools.html" class="cta-btn">All Tools</a>
+    </div>
+  </header>
+
+  <section class="qr-hero">
+    <div class="container">
+      <span class="hero-pill">100% Free &bull; High-Resolution Print Ready</span>
+      <h1>Free <span style="color:#555d42;">QR Code</span> Generator</h1>
+      <p>Create custom QR codes for websites, WhatsApp chat, Wi-Fi, Email, Phone, or Text — export crisp PNG &amp; vector SVG instantly.</p>
+    </div>
+  </section>
+
+  <main class="qr-main">
+    <div class="container">
+      <div class="qr-workspace">
+        <div class="panel-card">
+          <h3 style="margin-bottom:14px;">1. Choose QR Content Type</h3>
+          <div class="type-tabs" id="qrTypeTabs">
+            <button type="button" class="type-btn active" data-qtype="url">Website / URL</button>
+            <button type="button" class="type-btn" data-qtype="whatsapp">WhatsApp</button>
+            <button type="button" class="type-btn" data-qtype="wifi">Wi-Fi</button>
+            <button type="button" class="type-btn" data-qtype="text">Plain Text</button>
+            <button type="button" class="type-btn" data-qtype="phone">Phone</button>
+            <button type="button" class="type-btn" data-qtype="email">Email</button>
+          </div>
+
+          <div id="qrInputsArea"></div>
+
+          <h3 style="margin:22px 0 12px;padding-top:18px;border-top:1px solid var(--border-light);">2. Customize Design &amp; Print Quality</h3>
+          <div class="row-2">
+            <div class="field-group">
+              <label for="qrFgColor">QR Foreground Color</label>
+              <div class="color-row">
+                <input type="color" id="qrFgColor" value="#2d2a26" />
+                <span id="qrFgLabel" style="font-size:0.84rem;font-weight:600;">#2d2a26</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="qrBgColor">Background Color</label>
+              <div class="color-row">
+                <input type="color" id="qrBgColor" value="#ffffff" />
+                <span id="qrBgLabel" style="font-size:0.84rem;font-weight:600;">#ffffff</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Quick Color Presets</label>
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-fg="#2d2a26" data-bg="#ffffff">Classic Black / White</button>
+              <button type="button" class="preset-chip" data-fg="#6b7454" data-bg="#2d2a26">Studio Yellow / Black</button>
+              <button type="button" class="preset-chip" data-fg="#2d2a26" data-bg="#f5f2eb">Black / Soft Yellow</button>
+            </div>
+          </div>
+
+          <div class="row-2" style="margin-top:14px;">
+            <div class="field-group">
+              <label for="qrSize">Export Resolution</label>
+              <select id="qrSize" class="field-select">
+                <option value="256">256 x 256 px (Web)</option>
+                <option value="512" selected>512 x 512 px (HD)</option>
+                <option value="1024">1024 x 1024 px (Print Ready)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="qrEcc">Error Correction</label>
+              <select id="qrEcc" class="field-select">
+                <option value="M" selected>Medium (15%)</option>
+                <option value="Q">Quartile (25%)</option>
+                <option value="H">High (30% Best for Print)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="generateQrBtn" class="btn-main" style="width:100%;margin-top:8px;">Generate QR Code</button>
+        </div>
+
+        <aside class="preview-card">
+          <h3>Live QR Code Preview</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Scan with any smartphone camera to test.</p>
+          <div class="qr-stage">
+            <canvas id="qrCanvas"></canvas>
+          </div>
+          <div class="dl-stack">
+            <button type="button" id="dlPngBtn" class="btn-main">Download High-Res PNG</button>
+            <button type="button" id="dlSvgBtn" class="btn-sec">Download Vector SVG</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="logo.png" alt="The Creative Touch &amp; Co." class="footer-brand" />
+      &copy; 2015&ndash;2026 The Creative Touch &amp; Co. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const typeBtns = document.querySelectorAll(".type-btn");
+      const inputsArea = document.getElementById("qrInputsArea");
+      const fgInput = document.getElementById("qrFgColor");
+      const bgInput = document.getElementById("qrBgColor");
+      const fgLabel = document.getElementById("qrFgLabel");
+      const bgLabel = document.getElementById("qrBgLabel");
+      const sizeSel = document.getElementById("qrSize");
+      const eccSel = document.getElementById("qrEcc");
+      const canvas = document.getElementById("qrCanvas");
+
+      let activeType = "url";
+
+      const templates = {
+        url: `
+          <div class="field-group">
+            <label for="inpUrl">Website URL</label>
+            <input type="url" id="inpUrl" class="field-input qr-live" value="https://thecreativetouch.42web.io/" placeholder="https://example.com/" />
+          </div>`,
+        whatsapp: `
+          <div class="field-group">
+            <label for="inpWaPhone">WhatsApp Number (with country code)</label>
+            <input type="text" id="inpWaPhone" class="field-input qr-live" value="917908922050" placeholder="917908922050" />
+          </div>
+          <div class="field-group">
+            <label for="inpWaMsg">Pre-filled Message</label>
+            <input type="text" id="inpWaMsg" class="field-input qr-live" value="Hello The Creative Touch & Co.!" placeholder="Hi, I want to enquire..." />
+          </div>`,
+        wifi: `
+          <div class="row-2">
+            <div class="field-group">
+              <label for="inpWifiSsid">Network Name (SSID)</label>
+              <input type="text" id="inpWifiSsid" class="field-input qr-live" value="Studio_WiFi" placeholder="Wi-Fi Name" />
+            </div>
+            <div class="field-group">
+              <label for="inpWifiEnc">Security</label>
+              <select id="inpWifiEnc" class="field-select qr-live">
+                <option value="WPA" selected>WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Open (No Password)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="inpWifiPass">Wi-Fi Password</label>
+            <input type="text" id="inpWifiPass" class="field-input qr-live" value="creative2026" placeholder="Password" />
+          </div>`,
+        text: `
+          <div class="field-group">
+            <label for="inpText">Text Content</label>
+            <textarea id="inpText" class="field-textarea qr-live" rows="3" placeholder="Enter any text...">The Creative Touch & Co. — Design, Print & Informatics</textarea>
+          </div>`,
+        phone: `
+          <div class="field-group">
+            <label for="inpPhone">Phone Number</label>
+            <input type="tel" id="inpPhone" class="field-input qr-live" value="+917908922050" placeholder="+91 7908922050" />
+          </div>`,
+        email: `
+          <div class="field-group">
+            <label for="inpEmail">Email Address</label>
+            <input type="email" id="inpEmail" class="field-input qr-live" value="thecreativetouch.sm@gmail.com" placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="inpSubj">Subject (Optional)</label>
+            <input type="text" id="inpSubj" class="field-input qr-live" value="Project Enquiry" placeholder="Subject" />
+          </div>`
+      };
+
+      const getPayload = () => {
+        switch (activeType) {
+          case "url": return document.getElementById("inpUrl")?.value.trim() || "https://thecreativetouch.42web.io/";
+          case "whatsapp": {
+            const num = (document.getElementById("inpWaPhone")?.value || "").replace(/\D/g, "");
+            const msg = encodeURIComponent(document.getElementById("inpWaMsg")?.value || "");
+            return `https://wa.me/${num || "917908922050"}${msg ? "?text=" + msg : ""}`;
+          }
+          case "wifi": {
+            const s = document.getElementById("inpWifiSsid")?.value || "WiFi";
+            const t = document.getElementById("inpWifiEnc")?.value || "WPA";
+            const p = document.getElementById("inpWifiPass")?.value || "";
+            return `WIFI:T:${t};S:${s};P:${t === "nopass" ? "" : p};;`;
+          }
+          case "text": return document.getElementById("inpText")?.value || "The Creative Touch & Co.";
+          case "phone": return `tel:${(document.getElementById("inpPhone")?.value || "+917908922050").trim()}`;
+          case "email": {
+            const em = (document.getElementById("inpEmail")?.value || "").trim();
+            const sj = encodeURIComponent(document.getElementById("inpSubj")?.value || "");
+            return `mailto:${em}${sj ? "?subject=" + sj : ""}`;
+          }
+          default: return "https://thecreativetouch.42web.io/";
+        }
+      };
+
+      const buildQrMatrix = () => {
+        if (typeof qrcode === "undefined") return null;
+        const qr = qrcode(0, eccSel.value);
+        qr.addData(getPayload());
+        qr.make();
+        return qr;
+      };
+
+      const renderQr = () => {
+        const qr = buildQrMatrix();
+        if (!qr) return;
+        const size = parseInt(sizeSel.value, 10) || 512;
+        const count = qr.getModuleCount();
+        const quiet = 2;
+        const totalModules = count + quiet * 2;
+        const cell = size / totalModules;
+
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = bgInput.value;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = fgInput.value;
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              const x = Math.floor((c + quiet) * cell);
+              const y = Math.floor((r + quiet) * cell);
+              const w = Math.ceil((c + quiet + 1) * cell) - x;
+              const h = Math.ceil((r + quiet + 1) * cell) - y;
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        }
+      };
+
+      const renderInputs = () => {
+        inputsArea.innerHTML = templates[activeType];
+        inputsArea.querySelectorAll(".qr-live").forEach((el) => {
+          el.addEventListener("input", renderQr);
+          el.addEventListener("change", renderQr);
+        });
+        renderQr();
+      };
+
+      document.getElementById("generateQrBtn").addEventListener("click", renderQr);
+
+      typeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          typeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeType = btn.dataset.qtype;
+          renderInputs();
+        });
+      });
+
+      [fgInput, bgInput].forEach((inp) => {
+        inp.addEventListener("input", () => {
+          fgLabel.textContent = fgInput.value;
+          bgLabel.textContent = bgInput.value;
+          renderQr();
+        });
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          fgInput.value = chip.dataset.fg;
+          bgInput.value = chip.dataset.bg;
+          fgLabel.textContent = chip.dataset.fg;
+          bgLabel.textContent = chip.dataset.bg;
+          renderQr();
+        });
+      });
+
+      [sizeSel, eccSel].forEach((sel) => sel.addEventListener("change", renderQr));
+
+      document.getElementById("dlPngBtn").addEventListener("click", () => {
+        renderQr();
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `qr-code-${activeType}.png`;
+        a.click();
+      });
+
+      document.getElementById("dlSvgBtn").addEventListener("click", () => {
+        const qr = buildQrMatrix();
+        if (!qr) return;
+        const count = qr.getModuleCount();
+        const quiet = 2;
+        const total = count + quiet * 2;
+        let rects = `<rect width="${total}" height="${total}" fill="${bgInput.value}"/>`;
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="${fgInput.value}"/>`;
+            }
+          }
+        }
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges">${rects}</svg>`;
+        const blob = new Blob([svgStr], { type: "image/svg+xml" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `qr-code-${activeType}.svg`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      renderInputs();
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

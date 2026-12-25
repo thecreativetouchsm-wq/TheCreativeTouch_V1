@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SEO Checker &amp; Solution — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Analyze any website URL or HTML for SEO score, meta tags, headings, image alt attributes, links, SERP preview, and actionable SEO solutions." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-dark: #000000;
+      --bg-charcoal: #18181b;
+      --bg-light: #fbfaf6;
+      --text-dark: #2d2a26;
+      --text-muted: #52525b;
+      --border-light: rgba(24, 24, 27, 0.1);
+      --ok: #16a34a;
+      --warn: #3e4630;
+      --err: #dc2626;
+      --shadow-sm: 0 6px 20px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 18px 42px rgba(24, 24, 27, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .topbar-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+    }
+    .nav-pills a {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #3f3f46;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pills a:hover { color: #000000; background: #ffffff; }
+    .nav-pills a.active { background: var(--primary); color: #fbfaf6; font-weight: 700; }
+    .cta-btn {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--accent);
+      color: #fbfaf6;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(85, 93, 66, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: var(--primary); transform: translateY(-2px); }
+
+    /* Hero */
+    .seo-hero {
+      background: radial-gradient(circle at top right, rgba(107, 116, 84, 0.22), transparent 46%), var(--bg-dark);
+      color: #ffffff;
+      padding: 46px 0 60px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .seo-hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); font-weight: 800; margin-bottom: 10px; }
+    .seo-hero p { color: #d4d4d8; max-width: 700px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* Workspace */
+    .seo-main { margin-top: -26px; padding-bottom: 68px; flex: 1; }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active { background: var(--accent); color: #fbfaf6; }
+
+    .url-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .url-input {
+      flex: 1 1 320px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.16);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .url-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(107, 116, 84, 0.25); }
+    .btn-check {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #000000;
+      border: 1px solid var(--primary);
+      padding: 13px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-check:hover:not(:disabled) { background: var(--primary); transform: translateY(-2px); }
+    .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .html-box { display: none; }
+    .html-box textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .status-note {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #18181b;
+      color: #6b7454;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .status-note.show { display: block; }
+
+    /* Report */
+    .report-wrap { display: none; }
+    .report-wrap.show { display: block; }
+
+    .score-overview {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .gauge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: #2d2a26;
+      color: #ffffff;
+      text-align: center;
+    }
+    .score-ring {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(#6b7454 var(--pct, 0%), rgba(255,255,255,0.14) 0);
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .score-ring::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: #2d2a26;
+    }
+    .score-val {
+      position: relative;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #6b7454;
+    }
+    .cat-bars { display: flex; flex-direction: column; gap: 14px; }
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 9px;
+      background: #e4e4e7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3e4630, #6b7454);
+      border-radius: 99px;
+      transition: width 0.45s ease;
+    }
+
+    /* SERP Preview */
+    .serp-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+    .serp-url { font-size: 0.78rem; color: #52525b; margin-bottom: 2px; word-break: break-all; }
+    .serp-title { font-size: 1.15rem; font-weight: 700; color: #2d2a26; margin-bottom: 4px; }
+    .serp-desc { font-size: 0.87rem; color: #3f3f46; line-height: 1.5; }
+
+    .sug-panel {
+      background: #2d2a26;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(107, 116, 84, 0.3);
+      box-shadow: var(--shadow-md);
+    }
+    .sug-panel h3 { color: #6b7454; margin-bottom: 6px; font-size: 1.25rem; }
+    .sug-sub { color: #d4d4d8; font-size: 0.86rem; margin-bottom: 16px; }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .kw-pill {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(107, 116, 84, 0.14);
+      color: #6b7454;
+      border: 1px solid rgba(107, 116, 84, 0.3);
+    }
+    .sug-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .sug-card {
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sug-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sug-label { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-size: 0.76rem; font-weight: 700; color: #6b7454; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sug-len { font-size: 0.74rem; color: #a1a1aa; font-weight: 600; }
+    .sug-text { font-size: 0.92rem; color: #ffffff; line-height: 1.5; font-weight: 600; }
+    .sug-code {
+      background: #000000;
+      color: #d4d4d8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .btn-copy-sug {
+      align-self: flex-start;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: #6b7454;
+      color: #000000;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .btn-copy-sug:hover { background: #555d42; }
+
+    /* Checks & Solutions */
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .check-item {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--ok);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fafafa;
+    }
+    .check-item.warn { border-left-color: var(--warn); background: #f5f2eb; }
+    .check-item.err { border-left-color: var(--err); background: #fef2f2; }
+    .check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .check-head strong { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-size: 0.96rem; }
+    .check-badge {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+    }
+    .check-item.warn .check-badge { background: rgba(85, 93, 66, 0.22); color: #854d0e; }
+    .check-item.err .check-badge { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+    .check-msg { font-size: 0.84rem; color: #3f3f46; margin-bottom: 8px; }
+    .solution-box {
+      background: #ffffff;
+      border: 1px solid rgba(24, 24, 27, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #18181b;
+    }
+    .solution-box code {
+      display: block;
+      margin-top: 6px;
+      background: #2d2a26;
+      color: #6b7454;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      overflow-x: auto;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #a1a1aa;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .footer-brand {
+      height: 70px;
+      width: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(73%) sepia(88%) saturate(1100%) hue-rotate(5deg) brightness(102%) contrast(102%);
+    }
+
+    @media (max-width: 900px) {
+      .score-overview { grid-template-columns: 1fr; }
+      .checks-grid { grid-template-columns: 1fr; }
+      .sug-grid { grid-template-columns: 1fr; }
+      .nav-pills { display: none; }
+    }
+    /* Global Century Gothic */
+  html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html#top" class="brand" aria-label="The Creative Touch Home">
+        <img src="logo.png" alt="The Creative Touch &amp; Co." />
+      </a>
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="cv-maker.html">CV Maker</a>
+        <a href="index.html#blogs-news">Blogs &amp; News</a>
+        <a href="pdf-tools.html">PDF Converter</a>
+        <a href="image-tools.html">Image Converter</a>
+        <a href="tools.html" class="active">More Free Tools</a>
+      </nav>
+      <a href="tools.html" class="cta-btn">All Tools</a>
+    </div>
+  </header>
+
+  <section class="seo-hero">
+    <div class="container">
+      <span class="hero-pill">SEO Audit &amp; Fix Guide</span>
+      <h1>Free <span style="color:#555d42;">SEO Checker</span> &amp; Solution</h1>
+      <p>Audit any webpage URL or pasted HTML for meta tags, headings, image alt text, links, Google SERP preview, and step-by-step SEO fixes.</p>
+    </div>
+  </section>
+
+  <main class="seo-main">
+    <div class="container">
+      <div class="panel-card">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="url">Check Website URL</button>
+          <button type="button" class="mode-tab" data-mode="html">Paste Page HTML</button>
+        </div>
+
+        <div id="urlModeWrap">
+          <div class="url-bar">
+            <input type="url" id="seoUrlInput" class="url-input" placeholder="https://thecreativetouch.42web.io/" value="https://thecreativetouch.42web.io/" aria-label="Website URL to audit" />
+            <button type="button" id="runSeoUrlBtn" class="btn-check">Analyze SEO</button>
+          </div>
+        </div>
+
+        <div id="htmlModeWrap" class="html-box">
+          <textarea id="seoHtmlInput" placeholder="Paste your full HTML document here (<!DOCTYPE html>...) to run an instant offline SEO audit..."></textarea>
+          <button type="button" id="runSeoHtmlBtn" class="btn-check">Analyze Pasted HTML</button>
+        </div>
+
+        <div class="status-note" id="seoStatus"></div>
+      </div>
+
+      <div class="report-wrap" id="seoReport">
+        <div class="panel-card">
+          <div class="score-overview">
+            <div class="gauge-box">
+              <div class="score-ring" id="scoreRing" style="--pct:0%;">
+                <span class="score-val" id="scoreVal">0%</span>
+              </div>
+              <strong id="scoreGrade" style="font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;font-size:1.05rem;">SEO Score</strong>
+              <small id="scoreSummaryText" style="color:#a1a1aa;font-size:0.78rem;margin-top:4px;"></small>
+            </div>
+
+            <div class="cat-bars">
+              <div>
+                <div class="cat-bar-head"><span>Meta &amp; Page Quality</span><span id="catMetaScore">0%</span></div>
+                <div class="bar-track"><div class="bar-fill" id="catMetaBar" style="width:0%;"></div></div>
+              </div>
+              <div>
+                <div class="cat-bar-head"><span>Headings &amp; Content Structure</span><span id="catContentScore">0%</span></div>
+                <div class="bar-track"><div class="bar-fill" id="catContentBar" style="width:0%;"></div></div>
+              </div>
+              <div>
+                <div class="cat-bar-head"><span>Links, Images &amp; Technical SEO</span><span id="catTechScore">0%</span></div>
+                <div class="bar-track"><div class="bar-fill" id="catTechBar" style="width:0%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="serp-box">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Google Search Snippet Preview</div>
+            <div class="serp-url" id="serpUrl">https://example.com/</div>
+            <div class="serp-title" id="serpTitle">Page Title</div>
+            <div class="serp-desc" id="serpDesc">Meta description preview...</div>
+          </div>
+        </div>
+
+        <div class="sug-panel" id="seoSuggestionsPanel">
+          <h3>Suggested Perfect SEO Meta Title &amp; Description</h3>
+          <p class="sug-sub">Generated from your page's brand, headings, and top extracted keywords for higher Google CTR.</p>
+          <div class="kw-row" id="topKeywordsRow"></div>
+          <div class="sug-grid" id="seoSuggestionsGrid"></div>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <h3>Detailed SEO Checks &amp; Actionable Solutions</h3>
+            <button type="button" id="downloadReportBtn" class="btn-check" style="padding:9px 18px;font-size:0.84rem;">Download Audit Report (.txt)</button>
+          </div>
+          <div class="checks-grid" id="checksGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="logo.png" alt="The Creative Touch &amp; Co." class="footer-brand" />
+      &copy; 2015&ndash;2026 The Creative Touch &amp; Co. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const urlWrap = document.getElementById("urlModeWrap");
+      const htmlWrap = document.getElementById("htmlModeWrap");
+      const urlInput = document.getElementById("seoUrlInput");
+      const htmlInput = document.getElementById("seoHtmlInput");
+      const runUrlBtn = document.getElementById("runSeoUrlBtn");
+      const runHtmlBtn = document.getElementById("runSeoHtmlBtn");
+      const statusBox = document.getElementById("seoStatus");
+      const reportWrap = document.getElementById("seoReport");
+
+      let lastChecks = [];
+      let lastUrl = "";
+      let lastScore = 0;
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          modeTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const isHtml = tab.dataset.mode === "html";
+          urlWrap.style.display = isHtml ? "none" : "block";
+          htmlWrap.style.display = isHtml ? "block" : "none";
+        });
+      });
+
+      const showStatus = (msg) => {
+        statusBox.textContent = msg;
+        statusBox.classList.add("show");
+      };
+
+      const hideStatus = () => statusBox.classList.remove("show");
+
+      const fetchHtml = async (targetUrl) => {
+        const endpoints = [
+          targetUrl,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+        ];
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(ep, { signal: AbortSignal.timeout(10000) });
+            if (res.ok) {
+              const txt = await res.text();
+              if (txt && txt.includes("<")) return txt;
+            }
+          } catch (_) {}
+        }
+        return null;
+      };
+
+      const escHtml = (str) => String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      const stopWords = new Set([
+        "the","and","for","with","you","your","our","this","that","from","are","was","were","have","has","had",
+        "can","will","all","one","two","not","but","into","out","use","using","free","online","best","more",
+        "here","there","about","contact","home","page","privacy","terms","rights","reserved","click","get","new"
+      ]);
+
+      const extractKeywords = (text) => {
+        const freq = {};
+        const words = (text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/);
+        for (const w of words) {
+          if (w.length < 3 || stopWords.has(w) || /^\d+$/.test(w)) continue;
+          freq[w] = (freq[w] || 0) + 1;
+        }
+        return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      };
+
+      const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+
+      const runAudit = (rawHtml, pageUrl) => {
+        const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+        const checks = [];
+
+        const addCheck = (cat, title, status, msg, solution, codeSnippet, weight = 1) => {
+          checks.push({ cat, title, status, msg, solution, codeSnippet, weight });
+        };
+
+        // Extract core elements
+        const titleText = (doc.querySelector("title")?.textContent || "").trim();
+        const metaDesc = (doc.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim();
+        const h1s = Array.from(doc.querySelectorAll("h1"));
+        const h1Text = h1s[0] ? h1s[0].textContent.replace(/\s+/g, " ").trim() : "";
+        const h2s = Array.from(doc.querySelectorAll("h2"));
+        const h3s = Array.from(doc.querySelectorAll("h3"));
+        const h4s = Array.from(doc.querySelectorAll("h4"));
+        const canonical = (doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "").trim();
+        const robotsMeta = (doc.querySelector('meta[name="robots"]')?.getAttribute("content") || "").toLowerCase();
+        const viewportMeta = doc.querySelector('meta[name="viewport"]');
+        const charsetMeta = doc.querySelector("meta[charset], meta[http-equiv='Content-Type']");
+        const lang = (doc.documentElement.getAttribute("lang") || "").trim();
+        const favicon = doc.querySelector('link[rel*="icon"]');
+
+        // Body text without scripts/styles
+        const cloneBody = doc.body ? doc.body.cloneNode(true) : null;
+        if (cloneBody) cloneBody.querySelectorAll("script, style, noscript").forEach((el) => el.remove());
+        const bodyText = (cloneBody?.textContent || "").replace(/\s+/g, " ").trim();
+        const wordsList = bodyText ? bodyText.split(" ").filter(Boolean) : [];
+        const wordCount = wordsList.length;
+        const textHtmlRatio = rawHtml.length ? Math.round((bodyText.length / rawHtml.length) * 100) : 0;
+        const topKws = extractKeywords(`${titleText} ${h1Text} ${bodyText}`);
+
+        // 1. Title Tag (weight 2)
+        if (!titleText) {
+          addCheck("meta", "Title Tag Presence & Length", "err", "Missing <title> tag.", "Add a unique keyword-rich <title> between 40 and 60 characters inside <head>.", "<title>Primary Keyword — Brand Name</title>", 2);
+        } else if (titleText.length < 35 || titleText.length > 62) {
+          addCheck("meta", "Title Tag Length", "warn", `Title is ${titleText.length} characters ("${titleText.slice(0, 68)}"). Ideal Google length is 40–60 chars.`, "Refine your <title> to 40–60 characters with the main keyword first.", "<title>Primary Service &amp; Benefit — Brand Name</title>", 1.5);
+        } else {
+          addCheck("meta", "Title Tag Presence & Length", "ok", `Optimal length (${titleText.length} chars): "${titleText}"`, "Great length for desktop & mobile SERPs.", "", 2);
+        }
+
+        // 2. Meta Description (weight 2)
+        if (!metaDesc) {
+          addCheck("meta", "Meta Description", "err", "No <meta name=\"description\"> found.", "Write a clear 130–158 character summary with a call-to-action to boost CTR.", '<meta name="description" content="Clear benefit-driven summary with primary keywords and CTA." />', 2);
+        } else if (metaDesc.length < 110 || metaDesc.length > 160) {
+          addCheck("meta", "Meta Description Length", "warn", `Description is ${metaDesc.length} chars. Ideal length is 120–158 characters for full snippet display.`, "Expand or tighten your meta description to 120–158 characters and include a clear CTA.", "", 1.5);
+        } else {
+          addCheck("meta", "Meta Description", "ok", `Well-sized meta description (${metaDesc.length} chars).`, "Clean SERP snippet length.", "", 2);
+        }
+
+        // 3. Title & H1 Keyword Alignment (weight 1.5)
+        const titleWords = new Set(titleText.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !stopWords.has(w)));
+        const h1Words = new Set(h1Text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !stopWords.has(w)));
+        let overlap = 0;
+        titleWords.forEach((w) => { if (h1Words.has(w)) overlap++; });
+        if (!titleText || !h1Text) {
+          addCheck("meta", "Title & H1 Keyword Alignment", "err", "Cannot verify keyword alignment because <title> or <h1> is missing.", "Ensure both <title> and <h1> share your primary target keyword.", "", 1.5);
+        } else if (overlap === 0) {
+          addCheck("meta", "Title & H1 Keyword Alignment", "warn", "No shared keywords detected between <title> and <h1>.", "Align your <title> and <h1> around the same core topic/keyword for stronger relevance.", "", 1.5);
+        } else {
+          addCheck("meta", "Title & H1 Keyword Alignment", "ok", `${overlap} core keyword(s) aligned between <title> and <h1>.`, "Strong topical consistency.", "", 1.5);
+        }
+
+        // 4. Canonical & Robots Indexability
+        if (robotsMeta.includes("noindex")) {
+          addCheck("meta", "Search Engine Indexability", "err", `Page has robots="${robotsMeta}" which blocks Google indexing.`, "Remove noindex unless you intentionally want this page hidden from search engines.", '<meta name="robots" content="index, follow" />', 2);
+        } else {
+          addCheck("meta", "Search Engine Indexability", robotsMeta ? "ok" : "warn", robotsMeta ? `Robots directive set: "${robotsMeta}"` : "No explicit <meta name=\"robots\"> tag (defaults to index, follow).", robotsMeta ? "Indexing is allowed." : "Add <meta name=\"robots\" content=\"index, follow\" /> for explicit crawl control.", robotsMeta ? "" : '<meta name="robots" content="index, follow" />', 1);
+        }
+
+        addCheck("meta", "Canonical URL Tag", canonical ? "ok" : "warn", canonical ? `Canonical set to: ${canonical}` : "Missing <link rel=\"canonical\"> tag.", canonical ? "Duplicate URL protection active." : "Add a self-referencing canonical URL to consolidate ranking signals.", canonical ? "" : `<link rel="canonical" href="${pageUrl && pageUrl.startsWith("http") ? pageUrl : "https://yourdomain.com/"}" />`, 1.2);
+
+        // 5. HTML Lang & Charset
+        addCheck("meta", "HTML Language & UTF-8 Charset", lang && charsetMeta ? "ok" : "warn", `lang="${lang || "missing"}" • Charset: ${charsetMeta ? "Declared" : "Missing"}`, (!lang || !charsetMeta) ? 'Declare <html lang="en"> and <meta charset="UTF-8" /> at the top of <head>.' : "Properly configured.", (!lang || !charsetMeta) ? '<html lang="en">\n<meta charset="UTF-8" />' : "", 1);
+
+        // 6. H1 Structure (weight 1.5)
+        if (h1s.length === 0) {
+          addCheck("content", "H1 Main Heading", "err", "No <h1> heading found on the page.", "Add one clear <h1> headline containing your primary keyword.", "<h1>Main Service or Tool Headline</h1>", 1.5);
+        } else if (h1s.length > 1) {
+          addCheck("content", "H1 Main Heading", "warn", `Found ${h1s.length} <h1> tags. Best practice is 1 primary <h1>.`, "Keep one main <h1> and use <h2> for secondary sections.", "", 1.5);
+        } else {
+          addCheck("content", "H1 Main Heading", "ok", `Single <h1> found (${h1Text.length} chars): "${h1Text.slice(0, 68)}"`, "Clean single-H1 structure.", "", 1.5);
+        }
+
+        // 7. Heading Hierarchy
+        const skippedHeading = (h1s.length === 0 && h2s.length > 0) || (h2s.length === 0 && h3s.length > 0) || (h3s.length === 0 && h4s.length > 0);
+        if (h2s.length === 0) {
+          addCheck("content", "Heading Hierarchy (H2–H3)", "warn", `Found 0 <h2> subheadings (${h3s.length} <h3> tags).`, "Break your page into 3+ clear <h2> sections with related keywords.", "<h2>Key Features &amp; Benefits</h2>", 1.2);
+        } else if (skippedHeading) {
+          addCheck("content", "Heading Hierarchy (H2–H3)", "warn", `Heading levels skip order (H1:${h1s.length}, H2:${h2s.length}, H3:${h3s.length}, H4:${h4s.length}).`, "Follow sequential heading order (H1 -> H2 -> H3) without skipping levels.", "", 1.2);
+        } else {
+          addCheck("content", "Heading Hierarchy (H2–H3)", "ok", `Well-structured hierarchy (H1:${h1s.length}, H2:${h2s.length}, H3:${h3s.length}).`, "Search engines can easily parse page sections.", "", 1.2);
+        }
+
+        // 8. Word Count Depth (weight 2)
+        if (wordCount < 250) {
+          addCheck("content", "Content Word Count Depth", "err", `Thin content: only ${wordCount} visible words detected (recommended 500+ words).`, "Add helpful FAQs, feature explanations, or how-to steps so the page reaches 500+ words.", "", 2);
+        } else if (wordCount < 500) {
+          addCheck("content", "Content Word Count Depth", "warn", `Moderate content: ${wordCount} words detected (ideal 500–1200+ words for competitive terms).`, "Expand with FAQs, use-cases, or customer benefits to reach 500+ words.", "", 1.5);
+        } else {
+          addCheck("content", "Content Word Count Depth", "ok", `Strong content depth (${wordCount} words).`, "Good informational depth for ranking.", "", 2);
+        }
+
+        // 9. Text-to-HTML Ratio
+        addCheck(
+          "content",
+          "Text-to-HTML Code Ratio",
+          textHtmlRatio >= 15 ? "ok" : textHtmlRatio >= 7 ? "warn" : "err",
+          `Text-to-HTML ratio is ${textHtmlRatio}% (${bodyText.length} text chars / ${rawHtml.length} HTML bytes).`,
+          textHtmlRatio < 15 ? "Reduce inline scripts/CSS bloat or add more meaningful visible text content (target 15%+)." : "Healthy code-to-content balance.",
+          "",
+          1
+        );
+
+        // 10. Image Alt & Dimensions
+        const imgs = Array.from(doc.querySelectorAll("img"));
+        const missingAlt = imgs.filter((im) => !(im.getAttribute("alt") || "").trim());
+        const missingLazyOrDim = imgs.filter((im) => !im.getAttribute("loading") && (!im.getAttribute("width") || !im.getAttribute("height")));
+        if (imgs.length === 0) {
+          addCheck("tech", "Image Alt Attributes", "warn", "No <img> tags found.", "Add relevant images or illustrations with descriptive alt text.", "", 1);
+        } else if (missingAlt.length > 0) {
+          addCheck("tech", "Image Alt Attributes", "err", `${missingAlt.length} of ${imgs.length} images are missing alt attributes.`, "Add descriptive alt=\"...\" text to every image for accessibility and Image Search.", '<img src="image.webp" alt="Descriptive keyword text" />', 1.5);
+        } else {
+          addCheck("tech", "Image Alt Attributes", "ok", `All ${imgs.length} images have alt attributes.`, "Accessible and image-SEO ready.", "", 1.5);
+        }
+
+        if (imgs.length > 0) {
+          addCheck("tech", "Image Performance (Lazy / Size)", missingLazyOrDim.length === 0 ? "ok" : "warn", `${imgs.length - missingLazyOrDim.length}/${imgs.length} images define width/height or loading="lazy".`, missingLazyOrDim.length ? 'Add width, height, and loading="lazy" on below-the-fold images to prevent layout shift (CLS).' : "Optimized for Core Web Vitals.", "", 1);
+        }
+
+        // 11. Links & Anchor Quality
+        const links = Array.from(doc.querySelectorAll("a[href]"));
+        const emptyLinks = links.filter((a) => { const h = (a.getAttribute("href") || "").trim(); return !h || h === "#"; });
+        const genericAnchors = links.filter((a) => /^(click here|read more|learn more|here|link)$/i.test((a.textContent || "").trim()));
+        addCheck(
+          "tech",
+          "Links & Anchor Text Quality",
+          emptyLinks.length === 0 && genericAnchors.length === 0 && links.length >= 3 ? "ok" : "warn",
+          `${links.length} total links • ${emptyLinks.length} empty/# links • ${genericAnchors.length} generic anchors.`,
+          (emptyLinks.length || genericAnchors.length) ? "Replace '#' links with valid URLs and use descriptive keyword-rich anchor text instead of 'click here'." : "Clean internal/external link profile.",
+          "",
+          1.2
+        );
+
+        // 12. Mobile Viewport, Favicon & HTTPS
+        addCheck("tech", "Mobile Viewport & Favicon", viewportMeta && favicon ? "ok" : "warn", `Viewport: ${viewportMeta ? "Yes" : "Missing"} • Favicon: ${favicon ? "Yes" : "Missing"}`, (!viewportMeta || !favicon) ? "Include both a responsive viewport meta tag and a favicon link in <head>." : "Mobile & brand tab icons configured.", (!viewportMeta || !favicon) ? '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n<link rel="icon" href="/favicon.svg" type="image/svg+xml" />' : "", 1.2);
+
+        // 13. Social Open Graph, Twitter Card & JSON-LD Schema
+        const hasOg = !!doc.querySelector('meta[property="og:title"]') && !!doc.querySelector('meta[property="og:description"]');
+        const hasOgImg = !!doc.querySelector('meta[property="og:image"]');
+        const hasTwitter = !!doc.querySelector('meta[name="twitter:card"]');
+        const hasSchema = !!doc.querySelector('script[type="application/ld+json"]');
+        addCheck(
+          "tech",
+          "Open Graph, Twitter & Schema",
+          hasOg && hasOgImg && hasTwitter && hasSchema ? "ok" : (hasOg || hasSchema ? "warn" : "err"),
+          `OG Tags: ${hasOg ? "Yes" : "Missing"} • OG Image: ${hasOgImg ? "Yes" : "Missing"} • Twitter Card: ${hasTwitter ? "Yes" : "Missing"} • JSON-LD: ${hasSchema ? "Yes" : "Missing"}`,
+          !(hasOg && hasOgImg && hasTwitter && hasSchema) ? "Add og:title, og:description, og:image, twitter:card, and JSON-LD Schema for rich search & social previews." : "Full rich-snippet and social sharing metadata present.",
+          !(hasOg && hasOgImg && hasTwitter && hasSchema) ? '<meta property="og:image" content="https://yourdomain.com/preview.jpg" />\n<meta name="twitter:card" content="summary_large_image" />\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Brand"}<\/script>' : "",
+          1.5
+        );
+
+        const scoreFor = (list) => {
+          if (!list.length) return 100;
+          let earned = 0, totalW = 0;
+          for (const c of list) {
+            const w = c.weight || 1;
+            totalW += w;
+            earned += w * (c.status === "ok" ? 1 : c.status === "warn" ? 0.45 : 0);
+          }
+          return Math.round((earned / totalW) * 100);
+        };
+
+        const metaScore = scoreFor(checks.filter((c) => c.cat === "meta"));
+        const contentScore = scoreFor(checks.filter((c) => c.cat === "content"));
+        const techScore = scoreFor(checks.filter((c) => c.cat === "tech"));
+        const overall = scoreFor(checks);
+
+        lastChecks = checks;
+        lastUrl = pageUrl || "Pasted HTML Document";
+        lastScore = overall;
+
+        document.getElementById("scoreRing").style.setProperty("--pct", `${overall}%`);
+        document.getElementById("scoreVal").textContent = `${overall}%`;
+        document.getElementById("scoreGrade").textContent = overall >= 88 ? "Strong SEO" : overall >= 70 ? "Good — Needs Tuning" : overall >= 50 ? "Fair — Missing Key Signals" : "Critical SEO Issues";
+        const okCount = checks.filter((c) => c.status === "ok").length;
+        document.getElementById("scoreSummaryText").textContent = `${okCount}/${checks.length} deep checks passed`;
+
+        document.getElementById("catMetaScore").textContent = `${metaScore}%`;
+        document.getElementById("catMetaBar").style.width = `${metaScore}%`;
+        document.getElementById("catContentScore").textContent = `${contentScore}%`;
+        document.getElementById("catContentBar").style.width = `${contentScore}%`;
+        document.getElementById("catTechScore").textContent = `${techScore}%`;
+        document.getElementById("catTechBar").style.width = `${techScore}%`;
+
+        document.getElementById("serpUrl").textContent = lastUrl;
+        document.getElementById("serpTitle").textContent = titleText || "Untitled Page";
+        document.getElementById("serpDesc").textContent = metaDesc || "No meta description set — Google will auto-generate a snippet from page text.";
+
+        // Build tailored Meta Title & Meta Description Suggestions from user's page
+        let brandName = "";
+        try {
+          if (canonical && canonical.startsWith("http")) brandName = new URL(canonical).hostname.replace(/^www\./, "").split(".")[0];
+          else if (pageUrl && pageUrl.startsWith("http")) brandName = new URL(pageUrl).hostname.replace(/^www\./, "").split(".")[0];
+        } catch (_) {}
+        if (!brandName && titleText.includes("-")) brandName = titleText.split("-")[0].trim();
+        if (!brandName && titleText.includes("—")) brandName = titleText.split("—")[0].trim();
+        brandName = cap(brandName || "Your Brand");
+
+        const kw1 = cap(topKws[0]?.[0] || "Online Tools");
+        const kw2 = cap(topKws[1]?.[0] || "Solutions");
+        const kw3 = cap(topKws[2]?.[0] || "Fast");
+        const kw4 = cap(topKws[3]?.[0] || "Quality");
+        const cleanH1 = (h1Text || titleText || `${kw1} & ${kw2}`).slice(0, 44).trim();
+
+        const fitLen = (str, max) => str.length <= max ? str : str.slice(0, max - 1).replace(/\s+\S*$/, "").trim();
+        const sugTitle1 = fitLen(`${cleanH1} | ${brandName}`, 58);
+        const sugTitle2 = fitLen(`${brandName}: Free ${kw1}, ${kw2} & ${kw3} Online`, 58);
+        const sugDesc1 = fitLen(
+          `Explore ${brandName} for ${kw1.toLowerCase()}, ${kw2.toLowerCase()}, and ${kw3.toLowerCase()} solutions. Fast, reliable, and easy to use in your browser — get started free today!`,
+          156
+        );
+        const sugDesc2 = fitLen(
+          `${cleanH1} at ${brandName}. Boost results with ${kw1.toLowerCase()}, ${kw2.toLowerCase()}, and ${kw4.toLowerCase()} tools built for speed and zero hassle.`,
+          156
+        );
+
+        document.getElementById("topKeywordsRow").innerHTML = topKws.length
+          ? `<span style="font-size:0.78rem;color:#a1a1aa;align-self:center;margin-right:4px;">Top Page Keywords:</span>` +
+            topKws.slice(0, 6).map(([w, cnt]) => `<span class="kw-pill">${escHtml(w)} (${cnt})</span>`).join("")
+          : "";
+
+        const suggestions = [
+          { label: "Recommended SEO Title #1", text: sugTitle1, tag: `<title>${sugTitle1}</title>` },
+          { label: "Recommended SEO Title #2 (Keyword-First)", text: sugTitle2, tag: `<title>${sugTitle2}</title>` },
+          { label: "Recommended Meta Description #1", text: sugDesc1, tag: `<meta name="description" content="${sugDesc1}" />` },
+          { label: "Recommended Meta Description #2", text: sugDesc2, tag: `<meta name="description" content="${sugDesc2}" />` }
+        ];
+
+        const sugGrid = document.getElementById("seoSuggestionsGrid");
+        sugGrid.innerHTML = suggestions.map((s, idx) => `
+          <div class="sug-card">
+            <div>
+              <div class="sug-card-head">
+                <span class="sug-label">${escHtml(s.label)}</span>
+                <span class="sug-len">${s.text.length} chars</span>
+              </div>
+              <p class="sug-text" style="margin-top:8px;">${escHtml(s.text)}</p>
+            </div>
+            <pre class="sug-code">${escHtml(s.tag)}</pre>
+            <button type="button" class="btn-copy-sug" data-sugidx="${idx}">Copy HTML Tag</button>
+          </div>
+        `).join("");
+
+        sugGrid.querySelectorAll(".btn-copy-sug").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const item = suggestions[parseInt(btn.dataset.sugidx, 10)];
+            if (!item) return;
+            try {
+              await navigator.clipboard.writeText(item.tag);
+              btn.textContent = "Copied!";
+              setTimeout(() => { btn.textContent = "Copy HTML Tag"; }, 1600);
+            } catch (_) {}
+          });
+        });
+
+        const checksGrid = document.getElementById("checksGrid");
+        checksGrid.innerHTML = checks.map((c) => `
+          <div class="check-item ${c.status}">
+            <div class="check-head">
+              <strong>${escHtml(c.title)}</strong>
+              <span class="check-badge">${c.status === "ok" ? "Passed" : c.status === "warn" ? "Warning" : "Fix Needed"}</span>
+            </div>
+            <p class="check-msg">${escHtml(c.msg)}</p>
+            <div class="solution-box">
+              <strong>Solution:</strong> ${escHtml(c.solution)}
+              ${c.codeSnippet ? `<code>${escHtml(c.codeSnippet)}</code>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        reportWrap.classList.add("show");
+      };
+
+      runUrlBtn.addEventListener("click", async () => {
+        let u = urlInput.value.trim();
+        if (!u) return;
+        if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+        urlInput.value = u;
+
+        runUrlBtn.disabled = true;
+        showStatus(`Fetching and analyzing ${u}...`);
+        const html = await fetchHtml(u);
+        runUrlBtn.disabled = false;
+
+        if (!html) {
+          showStatus("Target website blocked cross-origin access. Switch to 'Paste Page HTML' tab and paste your page source to run the full SEO audit.");
+          return;
+        }
+        hideStatus();
+        runAudit(html, u);
+      });
+
+      runHtmlBtn.addEventListener("click", () => {
+        const raw = htmlInput.value.trim();
+        if (!raw) {
+          alert("Please paste your HTML source first.");
+          return;
+        }
+        hideStatus();
+        runAudit(raw, "Pasted HTML Document");
+      });
+
+      document.getElementById("downloadReportBtn").addEventListener("click", () => {
+        if (!lastChecks.length) return;
+        const lines = [
+          `SEO AUDIT REPORT — The Creative Touch & Co.`,
+          `Target: ${lastUrl}`,
+          `Overall Score: ${lastScore}%`,
+          `--------------------------------------------------`,
+          ...lastChecks.map((c, i) => `${i + 1}. [${c.status.toUpperCase()}] ${c.title}\n   Finding: ${c.msg}\n   Solution: ${c.solution}`)
+        ];
+        const blob = new Blob([lines.join("\n\n")], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "seo-audit-report.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free XML Sitemap Generator — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Create an XML sitemap (sitemap.xml), HTML sitemap, and URL list for Google &amp; Bing SEO — free browser-based Sitemap XML Generator by The Creative Touch &amp; Co." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-dark: #000000;
+      --bg-charcoal: #18181b;
+      --bg-light: #fbfaf6;
+      --text-dark: #2d2a26;
+      --text-muted: #52525b;
+      --border-light: rgba(24, 24, 27, 0.1);
+      --shadow-sm: 0 6px 20px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 18px 42px rgba(24, 24, 27, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .topbar-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+    }
+    .nav-pills a {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #3f3f46;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pills a:hover { color: #000000; background: #ffffff; }
+    .nav-pills a.active { background: var(--primary); color: #fbfaf6; font-weight: 700; }
+    .cta-btn {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--accent);
+      color: #fbfaf6;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(85, 93, 66, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: var(--primary); transform: translateY(-2px); }
+
+    /* Hero */
+    .sm-hero {
+      background: radial-gradient(circle at top right, rgba(107, 116, 84, 0.22), transparent 46%), var(--bg-dark);
+      color: #ffffff;
+      padding: 48px 0 60px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .sm-hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); font-weight: 800; margin-bottom: 10px; }
+    .sm-hero p { color: #d4d4d8; max-width: 680px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* Workspace */
+    .sm-main { margin-top: -26px; padding-bottom: 64px; flex: 1; }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active { background: var(--accent); color: #fbfaf6; }
+
+    .url-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .url-input {
+      flex: 1 1 320px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.16);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .url-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 116, 84, 0.25);
+    }
+    .btn-start {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #000000;
+      border: 1px solid var(--primary);
+      padding: 13px 28px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-start:hover:not(:disabled) { background: var(--primary); transform: translateY(-2px); }
+    .btn-start:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-stop {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #18181b;
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .opt-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .opt-group select,
+    .opt-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #fafafa;
+    }
+
+    .manual-box { display: none; margin-bottom: 16px; }
+    .manual-box textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+
+    /* Progress & Status */
+    .status-bar {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #18181b;
+      color: #f4f4f5;
+      font-size: 0.88rem;
+    }
+    .status-bar.show { display: block; }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .status-pill {
+      background: rgba(107, 116, 84, 0.18);
+      color: #6b7454;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+    }
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #555d42, #6b7454);
+      transition: width 0.25s ease;
+    }
+
+    /* Results */
+    .results-grid {
+      display: none;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 22px;
+    }
+    .results-grid.show { display: grid; }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-dl {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      background: #fafafa;
+      color: #2d2a26;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-dl.primary {
+      background: var(--accent);
+      border-color: var(--primary);
+    }
+    .btn-dl:hover { background: var(--accent); border-color: var(--primary); }
+
+    .url-table-wrap {
+      max-height: 400px;
+      overflow: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-light); }
+    th { background: #fbfaf6; font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-weight: 700; position: sticky; top: 0; }
+    td.url-cell { word-break: break-all; color: #18181b; font-weight: 500; }
+    .del-url {
+      border: none;
+      background: transparent;
+      color: #71717a;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .del-url:hover { color: #dc2626; }
+
+    .xml-pre {
+      background: #2d2a26;
+      color: #6b7454;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      padding: 18px;
+      border-radius: 16px;
+      max-height: 400px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #a1a1aa;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .footer-brand {
+      height: 70px;
+      width: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(73%) sepia(88%) saturate(1100%) hue-rotate(5deg) brightness(102%) contrast(102%);
+    }
+
+    @media (max-width: 900px) {
+      .options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .results-grid { grid-template-columns: 1fr; }
+      .nav-pills { display: none; }
+    }
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    /* Global Century Gothic */
+  html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html#top" class="brand" aria-label="The Creative Touch Home">
+        <img src="logo.png" alt="The Creative Touch &amp; Co." />
+      </a>
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="cv-maker.html">CV Maker</a>
+        <a href="index.html#blogs-news">Blogs &amp; News</a>
+        <a href="pdf-tools.html">PDF Converter</a>
+        <a href="image-tools.html">Image Converter</a>
+        <a href="tools.html" class="active">More Free Tools</a>
+      </nav>
+      <a href="tools.html" class="cta-btn">All Tools</a>
+    </div>
+  </header>
+
+  <section class="sm-hero">
+    <div class="container">
+      <span class="hero-pill">SEO Utility &bull; Sitemaps.org Standard</span>
+      <h1>XML <span style="color:#555d42;">Sitemap Generator</span></h1>
+      <p>Crawl your website or paste your URLs to generate a valid <code>sitemap.xml</code>, <code>sitemap.html</code>, and <code>urllist.txt</code> for Google Search Console &amp; Bing.</p>
+    </div>
+  </section>
+
+  <main class="sm-main">
+    <div class="container">
+      <div class="panel-card">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="crawl">Website URL Crawler</button>
+          <button type="button" class="mode-tab" data-mode="manual">Paste / Bulk URLs</button>
+        </div>
+
+        <div id="crawlModeWrap">
+          <div class="url-bar">
+            <input type="url" id="siteUrlInput" class="url-input" placeholder="https://thecreativetouch.42web.io/" value="https://thecreativetouch.42web.io/" aria-label="Website URL" />
+            <button type="button" id="startCrawlBtn" class="btn-start">Start</button>
+            <button type="button" id="stopCrawlBtn" class="btn-stop">Stop</button>
+          </div>
+        </div>
+
+        <div id="manualModeWrap" class="manual-box">
+          <textarea id="manualUrlsInput" placeholder="Paste one URL per line, e.g.&#10;https://thecreativetouch.42web.io/&#10;https://thecreativetouch.42web.io/tools.html&#10;https://thecreativetouch.42web.io/pdf-tools.html"></textarea>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="buildManualBtn" class="btn-start">Generate Sitemap XML</button>
+          </div>
+        </div>
+
+        <div class="options-grid">
+          <div class="opt-group">
+            <label for="optLastmod">Page Last Modified</label>
+            <select id="optLastmod">
+              <option value="today" selected>Use Today's Date</option>
+              <option value="none">Do Not Include</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label for="optFreq">Change Frequency</label>
+            <select id="optFreq">
+              <option value="weekly" selected>Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="always">Always</option>
+              <option value="none">Do Not Include</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label for="optPriority">Priority</label>
+            <select id="optPriority">
+              <option value="auto" selected>Automatically Calculated</option>
+              <option value="1.0">1.0 (Highest)</option>
+              <option value="0.8">0.8</option>
+              <option value="0.5">0.5</option>
+              <option value="none">Do Not Include</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label for="optMaxPages">Max Pages to Crawl</label>
+            <select id="optMaxPages">
+              <option value="50">50 Pages</option>
+              <option value="100" selected>100 Pages</option>
+              <option value="250">250 Pages</option>
+              <option value="500">500 Pages</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="status-bar" id="statusBar">
+          <div class="status-top">
+            <span id="statusText">Initializing crawler...</span>
+            <span class="status-pill" id="statusCount">0 URLs found</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-grid" id="resultsGrid">
+        <div class="panel-card" style="margin-bottom:0;">
+          <h3 style="margin-bottom:12px;">Discovered Pages (<span id="urlTotalLabel">0</span>)</h3>
+          <div class="actions-row">
+            <button type="button" class="btn-dl primary" id="dlXmlBtn">Download sitemap.xml</button>
+            <button type="button" class="btn-dl" id="dlHtmlBtn">Download sitemap.html</button>
+            <button type="button" class="btn-dl" id="dlTxtBtn">Download urllist.txt</button>
+            <button type="button" class="btn-dl" id="copyXmlBtn">Copy XML</button>
+          </div>
+          <div class="url-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Page URL</th>
+                  <th>Priority</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="urlTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-bottom:0;">
+          <h3 style="margin-bottom:12px;">sitemap.xml Preview</h3>
+          <pre class="xml-pre" id="xmlPreview"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="logo.png" alt="The Creative Touch &amp; Co." class="footer-brand" />
+      &copy; 2015&ndash;2026 The Creative Touch &amp; Co. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const crawlWrap = document.getElementById("crawlModeWrap");
+      const manualWrap = document.getElementById("manualModeWrap");
+      const siteInput = document.getElementById("siteUrlInput");
+      const manualInput = document.getElementById("manualUrlsInput");
+      const startBtn = document.getElementById("startCrawlBtn");
+      const stopBtn = document.getElementById("stopCrawlBtn");
+      const buildManualBtn = document.getElementById("buildManualBtn");
+      const statusBar = document.getElementById("statusBar");
+      const statusText = document.getElementById("statusText");
+      const statusCount = document.getElementById("statusCount");
+      const progressFill = document.getElementById("progressFill");
+      const resultsGrid = document.getElementById("resultsGrid");
+      const urlTableBody = document.getElementById("urlTableBody");
+      const urlTotalLabel = document.getElementById("urlTotalLabel");
+      const xmlPreview = document.getElementById("xmlPreview");
+
+      let foundUrls = [];
+      let stopRequested = false;
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          modeTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const isManual = tab.dataset.mode === "manual";
+          crawlWrap.style.display = isManual ? "none" : "block";
+          manualWrap.style.display = isManual ? "block" : "none";
+        });
+      });
+
+      const escXml = (s) => s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+
+      const calcPriority = (urlStr) => {
+        const mode = document.getElementById("optPriority").value;
+        if (mode === "none") return "";
+        if (mode !== "auto") return mode;
+        try {
+          const u = new URL(urlStr);
+          const segs = u.pathname.split("/").filter(Boolean);
+          if (segs.length === 0 || (segs.length === 1 && segs[0] === "index.html")) return "1.0";
+          if (segs.length === 1) return "0.8";
+          if (segs.length === 2) return "0.6";
+          return "0.5";
+        } catch (_) {
+          return "0.5";
+        }
+      };
+
+      const buildXmlString = () => {
+        const lastmodOpt = document.getElementById("optLastmod").value;
+        const freqOpt = document.getElementById("optFreq").value;
+        const today = new Date().toISOString().slice(0, 10);
+
+        const entries = foundUrls.map((u) => {
+          const prio = calcPriority(u);
+          let block = `  <url>\n    <loc>${escXml(u)}</loc>\n`;
+          if (lastmodOpt === "today") block += `    <lastmod>${today}</lastmod>\n`;
+          if (freqOpt !== "none") block += `    <changefreq>${freqOpt}</changefreq>\n`;
+          if (prio) block += `    <priority>${prio}</priority>\n`;
+          block += `  </url>`;
+          return block;
+        }).join("\n");
+
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`;
+      };
+
+      const renderResults = () => {
+        if (!foundUrls.length) return;
+        resultsGrid.classList.add("show");
+        urlTotalLabel.textContent = foundUrls.length;
+        urlTableBody.innerHTML = foundUrls.map((u, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="url-cell">${u}</td>
+            <td>${calcPriority(u) || "—"}</td>
+            <td><button type="button" class="del-url" data-idx="${idx}" title="Remove URL">&times;</button></td>
+          </tr>
+        `).join("");
+
+        urlTableBody.querySelectorAll(".del-url").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            foundUrls.splice(parseInt(btn.dataset.idx, 10), 1);
+            renderResults();
+          });
+        });
+
+        xmlPreview.textContent = buildXmlString();
+      };
+
+      ["optLastmod", "optFreq", "optPriority"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderResults);
+      });
+
+      const fetchHtmlWithFallback = async (targetUrl) => {
+        const attempts = [
+          targetUrl,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+        ];
+        for (const endpoint of attempts) {
+          try {
+            const res = await fetch(endpoint, { signal: AbortSignal.timeout(9000) });
+            if (res.ok) {
+              const text = await res.text();
+              if (text && text.includes("<")) return text;
+            }
+          } catch (_) {}
+        }
+        return null;
+      };
+
+      const normalizeUrl = (raw, baseUrl) => {
+        try {
+          const u = new URL(raw, baseUrl);
+          if (!/^https?:$/i.test(u.protocol)) return null;
+          u.hash = "";
+          if (/\.(jpg|jpeg|png|gif|svg|webp|pdf|zip|css|js|mp4|ico|woff2?)$/i.test(u.pathname)) return null;
+          return u.href;
+        } catch (_) {
+          return null;
+        }
+      };
+
+      const startCrawl = async () => {
+        let startRaw = siteInput.value.trim();
+        if (!startRaw) return;
+        if (!/^https?:\/\//i.test(startRaw)) startRaw = "https://" + startRaw;
+        siteInput.value = startRaw;
+
+        let originHost = "";
+        try {
+          originHost = new URL(startRaw).hostname.replace(/^www\./, "");
+        } catch (_) {
+          alert("Please enter a valid website URL (e.g. https://example.com/).");
+          return;
+        }
+
+        const maxPages = parseInt(document.getElementById("optMaxPages").value, 10) || 100;
+        stopRequested = false;
+        foundUrls = [];
+        const seen = new Set([startRaw]);
+        const queue = [startRaw];
+
+        startBtn.disabled = true;
+        stopBtn.style.display = "inline-block";
+        statusBar.classList.add("show");
+        statusText.textContent = `Crawling ${startRaw}...`;
+        statusCount.textContent = "0 URLs found";
+        progressFill.style.width = "8%";
+
+        let crawled = 0;
+        while (queue.length > 0 && foundUrls.length < maxPages && !stopRequested) {
+          const current = queue.shift();
+          foundUrls.push(current);
+          crawled++;
+          statusText.textContent = `Scanning: ${current}`;
+          statusCount.textContent = `${foundUrls.length} URL${foundUrls.length === 1 ? "" : "s"} found`;
+          progressFill.style.width = `${Math.min(96, Math.round((foundUrls.length / maxPages) * 100))}%`;
+          renderResults();
+
+          const html = await fetchHtmlWithFallback(current);
+          if (html) {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const links = Array.from(doc.querySelectorAll("a[href]"));
+            for (const a of links) {
+              const nextUrl = normalizeUrl(a.getAttribute("href"), current);
+              if (!nextUrl) continue;
+              const nextHost = new URL(nextUrl).hostname.replace(/^www\./, "");
+              if (nextHost === originHost && !seen.has(nextUrl) && seen.size < maxPages) {
+                seen.add(nextUrl);
+                queue.push(nextUrl);
+              }
+            }
+          }
+        }
+
+        progressFill.style.width = "100%";
+        statusText.textContent = stopRequested
+          ? `Crawl stopped. Generated sitemap with ${foundUrls.length} URL(s).`
+          : foundUrls.length === 1
+            ? "Finished! Target site restricted cross-origin crawling (only root URL added — use 'Paste / Bulk URLs' tab to add more pages)."
+            : `Completed! Found ${foundUrls.length} page(s) in sitemap.`;
+        startBtn.disabled = false;
+        stopBtn.style.display = "none";
+        renderResults();
+      };
+
+      startBtn.addEventListener("click", startCrawl);
+      stopBtn.addEventListener("click", () => { stopRequested = true; });
+
+      buildManualBtn.addEventListener("click", () => {
+        const lines = manualInput.value
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => (/^https?:\/\//i.test(l) ? l : "https://" + l));
+        foundUrls = Array.from(new Set(lines));
+        if (!foundUrls.length) {
+          alert("Please paste at least one valid URL.");
+          return;
+        }
+        statusBar.classList.add("show");
+        statusText.textContent = `Generated sitemap from ${foundUrls.length} manual URL(s).`;
+        statusCount.textContent = `${foundUrls.length} URLs`;
+        progressFill.style.width = "100%";
+        renderResults();
+      });
+
+      const downloadFile = (filename, content, mime) => {
+        const blob = new Blob([content], { type: mime });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      document.getElementById("dlXmlBtn").addEventListener("click", () => {
+        downloadFile("sitemap.xml", buildXmlString(), "application/xml");
+      });
+      document.getElementById("dlTxtBtn").addEventListener("click", () => {
+        downloadFile("urllist.txt", foundUrls.join("\n"), "text/plain");
+      });
+      document.getElementById("dlHtmlBtn").addEventListener("click", () => {
+        const list = foundUrls.map((u) => `    <li><a href="${escXml(u)}">${escXml(u)}</a></li>`).join("\n");
+        const htmlDoc = `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>HTML Sitemap</title></head>\n<body>\n  <h1>Sitemap</h1>\n  <ul>\n${list}\n  </ul>\n</body>\n</html>`;
+        downloadFile("sitemap.html", htmlDoc, "text/html");
+      });
+      document.getElementById("copyXmlBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildXmlString());
+          const btn = document.getElementById("copyXmlBtn");
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy XML"; }, 1800);
+        } catch (_) {}
+      });
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

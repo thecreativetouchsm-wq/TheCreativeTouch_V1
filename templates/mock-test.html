@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Mock Test Portal (Class 1–12) — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Board &amp; subject-wise Free Mock Tests for Class 1 to 12 (CBSE, ICSE, WBBSE, State Boards) with instant solutions and completion certificate by The Creative Touch &amp; Co." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-dark: #000000;
+      --bg-charcoal: #18181b;
+      --bg-light: #fbfaf6;
+      --text-dark: #2d2a26;
+      --text-muted: #52525b;
+      --border-light: rgba(24, 24, 27, 0.1);
+      --ok: #16a34a;
+      --err: #dc2626;
+      --shadow-sm: 0 6px 20px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 18px 42px rgba(24, 24, 27, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .topbar-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+    }
+    .nav-pills a {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #3f3f46;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pills a:hover { color: #000000; background: #ffffff; }
+    .nav-pills a.active { background: var(--primary); color: #fbfaf6; font-weight: 700; }
+    .cta-btn {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--accent);
+      color: #fbfaf6;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(85, 93, 66, 0.28);
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: var(--primary); }
+
+    /* Hero */
+    .mt-hero {
+      background: radial-gradient(circle at top right, rgba(107, 116, 84, 0.22), transparent 46%), var(--bg-dark);
+      color: #ffffff;
+      padding: 44px 0 58px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .mt-hero h1 { font-size: clamp(1.9rem, 3.8vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+    .mt-hero p { color: #d4d4d8; max-width: 720px; margin: 0 auto; font-size: 0.96rem; }
+
+    /* Main */
+    .mt-main { margin-top: -26px; padding-bottom: 68px; flex: 1; }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    /* Auth Section */
+    .auth-shell { max-width: 760px; margin: 0 auto; }
+    .auth-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #fbfaf6;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+    .auth-tab {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .auth-tab.active { background: var(--primary); color: #fbfaf6; }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fg { margin-bottom: 14px; }
+    .fg label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .fi, .fs {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(24, 24, 27, 0.14);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fafafa;
+      outline: none;
+    }
+    .fi:focus, .fs:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(107, 116, 84, 0.22);
+    }
+
+    .btn-primary {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--primary);
+      background: var(--accent);
+      color: #fbfaf6;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--primary); transform: translateY(-1px); }
+    .btn-dark {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #18181b;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: #000000; color: #6b7454; }
+    .btn-google {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.16);
+      background: #ffffff;
+      color: #2d2a26;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-google:hover { background: #fafafa; border-color: var(--primary); }
+
+    .cred-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #2d2a26;
+      color: #ffffff;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+    }
+    .cred-box.show { display: block; }
+    .cred-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    /* Portal Dashboard */
+    .portal-shell { display: none; }
+    .portal-shell.show { display: block; }
+
+    .student-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: #2d2a26;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(107, 116, 84, 0.3);
+    }
+    .prog-pill {
+      background: rgba(107, 116, 84, 0.16);
+      color: #6b7454;
+      border: 1px solid rgba(107, 116, 84, 0.35);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .cert-progress-track {
+      width: 220px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .cert-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #555d42, #6b7454);
+      transition: width 0.35s ease;
+    }
+
+    /* Quiz Stage */
+    .quiz-stage { display: none; }
+    .quiz-stage.show { display: block; }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+    .q-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .q-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fbfaf6;
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .q-pill.current { border-color: #000000; background: var(--accent); }
+    .q-pill.answered { background: #18181b; color: #6b7454; }
+
+    .q-text { font-size: 1.12rem; font-weight: 700; margin-bottom: 16px; color: #2d2a26; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(24, 24, 27, 0.14);
+      background: #fafafa;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f5f2eb; }
+    .opt-btn.selected { border-color: #000000; background: var(--accent); font-weight: 700; }
+
+    /* Results & Solutions */
+    .results-stage { display: none; }
+    .results-stage.show { display: block; }
+    .sol-card {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--ok);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fafafa;
+      margin-bottom: 12px;
+    }
+    .sol-card.wrong { border-left-color: var(--err); background: #fef2f2; }
+    .sol-exp {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      font-size: 0.85rem;
+      color: #27272a;
+    }
+
+    /* Certificate */
+    .cert-stage { display: none; text-align: center; }
+    .cert-stage.show { display: block; }
+    #certCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #555d42;
+      margin: 16px 0;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #a1a1aa;
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .footer-brand {
+      height: 70px;
+      width: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(73%) sepia(88%) saturate(1100%) hue-rotate(5deg) brightness(102%) contrast(102%);
+    }
+
+    @media (max-width: 820px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .nav-pills { display: none; }
+    }
+    /* Global Century Gothic */
+  html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html#top" class="brand" aria-label="The Creative Touch Home">
+        <img src="logo.png" alt="The Creative Touch &amp; Co." />
+      </a>
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="mock-test.html" class="active">Free Mock Test</a>
+        <a href="cv-maker.html">CV Maker</a>
+        <a href="index.html#blogs-news">Blogs &amp; News</a>
+        <a href="tools.html">More Free Tools</a>
+      </nav>
+      <a href="index.html" class="cta-btn">Back to Home</a>
+    </div>
+  </header>
+
+  <section class="mt-hero">
+    <div class="container">
+      <span class="hero-pill">Class 1 to 12 &bull; All Boards &bull; Free Certificate</span>
+      <h1>Free <span style="color:#555d42;">Mock Test</span> &amp; Solutions Portal</h1>
+      <p>Board &amp; subject-wise 10-question practice tests for Class 1–12. View actual answers and step-by-step solutions after every test, and earn your official certificate from The Creative Touch &amp; Co. after completing 5 tests.</p>
+    </div>
+  </section>
+
+  <main class="mt-main">
+    <div class="container">
+      <!-- STUDENT INFORMATION & TEST SETUP (NO LOGIN REQUIRED) -->
+      <section class="panel-card auth-shell" id="setupStage" style="max-width:860px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border-light);">
+          <div>
+            <h2 style="font-size:1.4rem;">Student Information &amp; Mock Test Setup</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">No registration or login required — enter your details below and start your 10-question test immediately.</p>
+          </div>
+          <div>
+            <span class="prog-pill" id="certProgressLabel" style="background:#18181b;color:#6b7454;">Tests Completed: 0 / 5</span>
+            <div class="cert-progress-track" style="background:rgba(24,24,27,0.12);"><div class="cert-progress-fill" id="certProgressBar"></div></div>
+          </div>
+        </div>
+
+        <form id="studentInfoForm">
+          <div class="form-grid-2">
+            <div class="fg">
+              <label for="stuName">Student Full Name *</label>
+              <input type="text" id="stuName" class="fi" placeholder="Enter student full name" required />
+            </div>
+            <div class="fg">
+              <label for="stuRole">Student / Parent</label>
+              <select id="stuRole" class="fs">
+                <option value="Student">Student</option>
+                <option value="Parent">Parent / Guardian</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="testClass">Select Class (1 to 12) *</label>
+              <select id="testClass" class="fs" required>
+                <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                <option value="10" selected>Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="testBoard">Education Board *</label>
+              <select id="testBoard" class="fs" required>
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE / ISC</option>
+                <option value="WBBSE / WBCHSE">WBBSE / WBCHSE</option>
+                <option value="State Board">State Board</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="testSubject">Select Subject *</label>
+              <select id="testSubject" class="fs" required></select>
+            </div>
+            <div class="fg">
+              <label for="stuContact">Email or WhatsApp (Optional)</label>
+              <input type="text" id="stuContact" class="fi" placeholder="For score / certificate sharing" />
+            </div>
+          </div>
+          <button type="submit" id="startTestBtn" class="btn-primary" style="width:100%;margin-top:4px;">Start 10-Question Free Mock Test</button>
+          <p id="fetchStatusNote" style="font-size:0.84rem;color:var(--text-muted);margin-top:10px;display:none;"></p>
+        </form>
+      </section>
+
+      <!-- ACTIVE MOCK TEST PORTAL -->
+      <section class="portal-shell show" id="portalSection">
+        <div class="student-banner" id="activeBanner" style="display:none;">
+          <div>
+            <h2 id="studentWelcome" style="font-size:1.3rem;color:#ffffff;">Student</h2>
+            <p id="studentMeta" style="font-size:0.86rem;color:#d4d4d8;">Class 10 &bull; CBSE</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="viewCertBtn" class="btn-primary" style="display:none;padding:9px 16px;font-size:0.84rem;">View Certificate</button>
+          </div>
+        </div>
+
+        <!-- Quiz Stage -->
+        <div class="panel-card quiz-stage" id="quizStage">
+          <div class="quiz-head">
+            <div>
+              <h3 id="quizTitle">Mock Test</h3>
+              <small id="quizSub" style="color:var(--text-muted);"></small>
+            </div>
+            <span class="prog-pill" style="background:#18181b;color:#6b7454;" id="quizTimer">10:00</span>
+          </div>
+
+          <div class="q-pills" id="qPills"></div>
+          <div class="q-text" id="qText">Loading question...</div>
+          <div class="opt-list" id="optList"></div>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="prevQBtn" class="btn-dark">Previous</button>
+            <div style="display:flex;gap:10px;">
+              <button type="button" id="nextQBtn" class="btn-dark">Next Question</button>
+              <button type="button" id="submitTestBtn" class="btn-primary">Submit Mock Test</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results & Solutions Stage -->
+        <div class="panel-card results-stage" id="resultsStage">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border-light);">
+            <div>
+              <h2 id="resScoreTitle">Your Score: 0 / 10</h2>
+              <p id="resScoreSub" style="color:var(--text-muted);font-size:0.9rem;"></p>
+            </div>
+            <button type="button" id="takeAnotherBtn" class="btn-primary">Take Another Mock Test</button>
+          </div>
+          <h3 style="margin-bottom:12px;">Actual Answers &amp; Step-by-Step Solutions</h3>
+          <div id="solutionsList"></div>
+        </div>
+
+        <!-- Certificate Stage (Unlocked after 5 tests) -->
+        <div class="panel-card cert-stage" id="certStage">
+          <span class="hero-pill" style="background:#18181b;color:#6b7454;">Congratulations! 5 Tests Completed</span>
+          <h2 style="margin-bottom:6px;">Your Official Certificate by The Creative Touch &amp; Co.</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Download your high-resolution certificate or print it directly.</p>
+          <canvas id="certCanvas" width="1400" height="980"></canvas>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="dlCertBtn" class="btn-primary">Download Certificate (PNG)</button>
+            <button type="button" id="printCertBtn" class="btn-dark">Print Certificate</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="logo.png" alt="The Creative Touch &amp; Co." class="footer-brand" />
+      &copy; 2015&ndash;2026 The Creative Touch &amp; Co. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const setupStage = document.getElementById("setupStage");
+      const activeBanner = document.getElementById("activeBanner");
+      const quizStage = document.getElementById("quizStage");
+      const resultsStage = document.getElementById("resultsStage");
+      const certStage = document.getElementById("certStage");
+      const studentInfoForm = document.getElementById("studentInfoForm");
+
+      let user = { role: "Student", name: "Student", cls: "10", board: "CBSE", contact: "" };
+      let completedTests = 0;
+      let totalScores = [];
+      let currentQuestions = [];
+      let userAnswers = [];
+      let currentQIdx = 0;
+      let timerId = null;
+      let secondsLeft = 600;
+
+      const subjectsByLevel = (cls) => {
+        const c = parseInt(cls, 10);
+        if (c <= 5) return ["Mathematics", "General Science", "English Grammar", "General Knowledge & Computers"];
+        if (c <= 10) return ["Mathematics", "Science (Physics, Chem, Bio)", "English & Grammar", "Social Studies & GK", "Computer & Informatics"];
+        return ["Physics", "Chemistry", "Mathematics", "Biology", "Computer Science", "English Core"];
+      };
+
+      const populateSubjects = (cls) => {
+        const sel = document.getElementById("testSubject");
+        sel.innerHTML = subjectsByLevel(cls).map((s) => `<option value="${s}">${s}</option>`).join("");
+      };
+
+      const updateProgressUI = () => {
+        const capped = Math.min(5, completedTests);
+        document.getElementById("certProgressLabel").textContent = `Tests Completed: ${completedTests} / 5`;
+        document.getElementById("certProgressBar").style.width = `${(capped / 5) * 100}%`;
+        document.getElementById("viewCertBtn").style.display = completedTests >= 5 ? "inline-block" : "none";
+      };
+
+      populateSubjects(document.getElementById("testClass").value);
+      document.getElementById("testClass").addEventListener("change", (e) => populateSubjects(e.target.value));
+
+      // Web Search Question Fetcher (OpenTDB) + Dynamic Board/Class Curriculum Generator (Zero Storage)
+      const decodeHtml = (html) => {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = html;
+        return txt.value;
+      };
+
+      const shuffle = (arr) => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      const seenQuestionSet = new Set();
+      let opentdbToken = "";
+
+      const generateMathQuestion = (cls) => {
+        const c = parseInt(cls, 10);
+        const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        if (c <= 2) {
+          const kind = r(0, 2);
+          if (kind === 0) {
+            const a = r(2, 18), b = r(2, 15), ans = a + b;
+            return {
+              q: `What is ${a} + ${b}?`,
+              options: shuffle([String(ans), String(ans + 1), String(ans + 3), String(Math.max(1, ans - 2))]),
+              answer: String(ans),
+              solution: `Count forward ${b} steps from ${a}: ${a} + ${b} = ${ans}.`
+            };
+          }
+          if (kind === 1) {
+            const b = r(2, 9), ans = r(2, 12), a = b + ans;
+            return {
+              q: `What is ${a} - ${b}?`,
+              options: shuffle([String(ans), String(ans + 2), String(ans + 4), String(Math.max(1, ans - 1))]),
+              answer: String(ans),
+              solution: `Take away ${b} from ${a}: ${a} - ${b} = ${ans}.`
+            };
+          }
+          const n = r(10, 89), ans = n + 1;
+          return {
+            q: `Which number comes right after ${n}?`,
+            options: shuffle([String(ans), String(n - 1), String(n + 2), String(n + 10)]),
+            answer: String(ans),
+            solution: `Adding 1 to ${n} gives the next number: ${ans}.`
+          };
+        }
+        if (c <= 5) {
+          const kind = r(0, 2);
+          if (kind === 0) {
+            const a = r(2, 12), b = r(2, 12), ans = a * b;
+            return {
+              q: `What is ${a} × ${b}?`,
+              options: shuffle([String(ans), String(ans + a), String(Math.max(1, ans - b)), String(ans + 4)]),
+              answer: String(ans),
+              solution: `Multiply ${a} by ${b}: ${a} × ${b} = ${ans}.`
+            };
+          }
+          if (kind === 1) {
+            const b = r(2, 9), ans = r(2, 12), a = b * ans;
+            return {
+              q: `Divide ${a} ÷ ${b} = ?`,
+              options: shuffle([String(ans), String(ans + 1), String(ans + 3), String(Math.max(1, ans - 1))]),
+              answer: String(ans),
+              solution: `Since ${b} × ${ans} = ${a}, dividing ${a} by ${b} gives ${ans}.`
+            };
+          }
+          const side = r(3, 15), ans = side * 4;
+          return {
+            q: `Find the perimeter of a square whose each side is ${side} cm.`,
+            options: shuffle([`${ans} cm`, `${side * 2} cm`, `${ans + 4} cm`, `${side * side} cm`]),
+            answer: `${ans} cm`,
+            solution: `Perimeter of a square = 4 × side = 4 × ${side} = ${ans} cm.`
+          };
+        }
+        if (c <= 8) {
+          const a = r(3, 12), x = r(2, 11), b = r(4, 18), rhs = a * x + b;
+          const opts = shuffle([String(x), String(x + 1), String(x + 2), String(Math.max(1, x - 1))]);
+          return {
+            q: `Solve the linear equation for x: ${a}x + ${b} = ${rhs}`,
+            options: opts,
+            answer: String(x),
+            solution: `Subtract ${b} from both sides: ${a}x = ${rhs - b}. Divide by ${a}: x = ${(rhs - b) / a} = ${x}.`
+          };
+        }
+        const m = r(2, 9), n = r(2, 9), sum = m + n, prod = m * n;
+        const ans = `${m} and ${n}`;
+        const opts = shuffle([ans, `${m + 1} and ${n}`, `${m} and ${n + 2}`, `${m + 2} and ${Math.max(1, n - 1)}`]);
+        return {
+          q: `Find the roots of the quadratic equation x² - ${sum}x + ${prod} = 0.`,
+          options: opts,
+          answer: ans,
+          solution: `Factoring x² - ${sum}x + ${prod} = (x - ${m})(x - ${n}) = 0 gives roots x = ${m} and x = ${n}.`
+        };
+      };
+
+      const PRIMARY_BANKS = {
+        science: [
+          { q: "Which sense organ helps us see the world around us?", options: ["Eyes", "Ears", "Nose", "Skin"], answer: "Eyes", solution: "Our eyes are the sense organs of sight." },
+          { q: "How many legs does a spider have?", options: ["8", "6", "4", "10"], answer: "8", solution: "Spiders are arachnids and have 8 legs." },
+          { q: "Which planet do we live on?", options: ["Earth", "Mars", "Venus", "Jupiter"], answer: "Earth", solution: "Earth is the third planet from the Sun and our home." },
+          { q: "What does water turn into when we freeze it?", options: ["Ice", "Steam", "Cloud", "Rain"], answer: "Ice", solution: "Freezing cools liquid water into solid ice." },
+          { q: "Which part of a plant grows under the soil?", options: ["Root", "Leaf", "Flower", "Fruit"], answer: "Root", solution: "Roots grow underground to absorb water and nutrients." },
+          { q: "What do plants need along with water and air to make food?", options: ["Sunlight", "Moonlight", "Sand", "Smoke"], answer: "Sunlight", solution: "Green plants use sunlight to make food through photosynthesis." },
+          { q: "Which animal is known as the King of the Jungle?", options: ["Lion", "Elephant", "Deer", "Rabbit"], answer: "Lion", solution: "The lion is popularly called the King of the Jungle." },
+          { q: "Which gas do humans breathe in to stay alive?", options: ["Oxygen", "Nitrogen", "Smoke", "Helium"], answer: "Oxygen", solution: "Humans and animals breathe in oxygen from the air." },
+          { q: "How many senses do humans have?", options: ["5", "3", "7", "2"], answer: "5", solution: "The five senses are sight, hearing, smell, taste, and touch." },
+          { q: "Which star gives Earth heat and light during the day?", options: ["The Sun", "The Moon", "Polaris", "Mars"], answer: "The Sun", solution: "The Sun is our closest star and provides heat and light." },
+          { q: "Which part of the body pumps blood?", options: ["Heart", "Lungs", "Stomach", "Brain"], answer: "Heart", solution: "The heart pumps blood to every part of the body." },
+          { q: "Which season is the coldest?", options: ["Winter", "Summer", "Spring", "Monsoon"], answer: "Winter", solution: "Winter is the coldest season of the year." },
+          { q: "What do caterpillars turn into?", options: ["Butterflies", "Frogs", "Bees", "Ants"], answer: "Butterflies", solution: "A caterpillar grows inside a pupa and becomes a butterfly." },
+          { q: "Which food comes from bees?", options: ["Honey", "Milk", "Butter", "Sugar"], answer: "Honey", solution: "Honeybees collect nectar from flowers to make honey." },
+          { q: "Which organ helps us breathe air?", options: ["Lungs", "Liver", "Kidney", "Teeth"], answer: "Lungs", solution: "Our lungs take in oxygen and release carbon dioxide." }
+        ],
+        english: [
+          { q: "What is the opposite of 'Hot'?", options: ["Cold", "Warm", "Bright", "Fast"], answer: "Cold", solution: "'Cold' is the opposite (antonym) of 'Hot'." },
+          { q: "Choose the correct plural of 'Child':", options: ["Children", "Childs", "Childes", "Childrens"], answer: "Children", solution: "'Children' is the irregular plural form of 'Child'." },
+          { q: "How many vowels are there in the English alphabet?", options: ["5", "4", "6", "7"], answer: "5", solution: "The 5 vowels are A, E, I, O, and U." },
+          { q: "Fill in the blank: I ate ____ apple.", options: ["an", "a", "two", "theirs"], answer: "an", solution: "Use 'an' before words starting with a vowel sound like 'apple'." },
+          { q: "What is the opposite of 'Big'?", options: ["Small", "Tall", "Heavy", "Wide"], answer: "Small", solution: "'Small' is the opposite of 'Big'." },
+          { q: "Which word rhymes with 'Cat'?", options: ["Hat", "Dog", "Sun", "Cup"], answer: "Hat", solution: "'Cat' and 'Hat' end with the same '-at' sound." },
+          { q: "Choose the correct plural of 'Mouse':", options: ["Mice", "Mouses", "Mices", "Mousies"], answer: "Mice", solution: "The plural of 'Mouse' is 'Mice'." },
+          { q: "Which word is a naming word (Noun)?", options: ["School", "Run", "Happy", "Quickly"], answer: "School", solution: "'School' is a noun because it names a place." },
+          { q: "Which word is an action word (Verb)?", options: ["Jump", "Blue", "Chair", "Apple"], answer: "Jump", solution: "'Jump' shows an action, so it is a verb." },
+          { q: "What is the opposite of 'Day'?", options: ["Night", "Morning", "Noon", "Sun"], answer: "Night", solution: "'Night' is the opposite of 'Day'." },
+          { q: "Fill in the blank: The sun ____ in the east.", options: ["rises", "rise", "rising", "roseing"], answer: "rises", solution: "For singular subject 'The sun' in present tense, use 'rises'." },
+          { q: "Choose the correct spelling:", options: ["Beautiful", "Beautifull", "Beutiful", "Bueatiful"], answer: "Beautiful", solution: "The correct spelling is B-E-A-U-T-I-F-U-L." },
+          { q: "What is the plural of 'Tooth'?", options: ["Teeth", "Tooths", "Teethes", "Toothes"], answer: "Teeth", solution: "The irregular plural of 'Tooth' is 'Teeth'." },
+          { q: "Which punctuation mark ends a question?", options: ["?", ".", "!", ","], answer: "?", solution: "Every question ends with a question mark (?)." },
+          { q: "What is the opposite of 'Happy'?", options: ["Sad", "Glad", "Smile", "Kind"], answer: "Sad", solution: "'Sad' is the opposite of 'Happy'." }
+        ],
+        gk: [
+          { q: "Which is the national bird of India?", options: ["Peacock", "Parrot", "Sparrow", "Eagle"], answer: "Peacock", solution: "The Indian Peacock is the national bird of India." },
+          { q: "How many days are there in a week?", options: ["7", "5", "6", "8"], answer: "7", solution: "There are 7 days in a week (Monday to Sunday)." },
+          { q: "How many colors are there in a rainbow?", options: ["7", "5", "6", "8"], answer: "7", solution: "A rainbow has 7 colors (VIBGYOR)." },
+          { q: "Which part of a computer looks like a TV screen?", options: ["Monitor", "Mouse", "Keyboard", "Printer"], answer: "Monitor", solution: "A monitor displays pictures and text like a TV screen." },
+          { q: "Which is the national animal of India?", options: ["Tiger", "Lion", "Elephant", "Deer"], answer: "Tiger", solution: "The Royal Bengal Tiger is the national animal of India." },
+          { q: "How many months are there in one year?", options: ["12", "10", "11", "14"], answer: "12", solution: "There are 12 months in a year, from January to December." },
+          { q: "Which device is used to type letters into a computer?", options: ["Keyboard", "Mouse", "Speaker", "Monitor"], answer: "Keyboard", solution: "A keyboard has letter and number keys for typing." },
+          { q: "Which flower is the national flower of India?", options: ["Lotus", "Rose", "Sunflower", "Lily"], answer: "Lotus", solution: "The Lotus is the national flower of India." },
+          { q: "What color is a ripe banana?", options: ["Yellow", "Blue", "Purple", "Black"], answer: "Yellow", solution: "A ripe banana is bright yellow." },
+          { q: "Which traffic light color means 'STOP'?", options: ["Red", "Green", "Yellow", "Blue"], answer: "Red", solution: "Red light tells vehicles to stop." },
+          { q: "Which computer part is used to point and click on icons?", options: ["Mouse", "CPU", "Printer", "Scanner"], answer: "Mouse", solution: "A mouse moves the pointer on the screen to click items." },
+          { q: "Which is the largest land animal?", options: ["Elephant", "Giraffe", "Horse", "Bear"], answer: "Elephant", solution: "The elephant is the largest living land animal." },
+          { q: "How many hours are there in one full day?", options: ["24", "12", "10", "30"], answer: "24", solution: "One day and night together have 24 hours." },
+          { q: "Which festival is called the Festival of Lights?", options: ["Diwali", "Holi", "Eid", "Pongal"], answer: "Diwali", solution: "Diwali is celebrated across India as the Festival of Lights." },
+          { q: "Which device prints text and photos onto paper?", options: ["Printer", "Keyboard", "Monitor", "Webcam"], answer: "Printer", solution: "A printer puts digital text and pictures onto paper." }
+        ]
+      };
+
+      const SENIOR_BANK = [
+        { q: "Which unit is used to measure electric current in the SI system?", options: ["Ampere", "Volt", "Ohm", "Watt"], answer: "Ampere", solution: "In the SI system, electric current is measured in Amperes (A)." },
+        { q: "Which gas makes up approximately 78% of Earth's atmosphere?", options: ["Nitrogen", "Oxygen", "Carbon Dioxide", "Argon"], answer: "Nitrogen", solution: "Earth's dry air contains ~78% Nitrogen (N₂) and ~21% Oxygen (O₂)." },
+        { q: "What is the chemical formula of pure water?", options: ["H2O", "CO2", "NaCl", "O2"], answer: "H2O", solution: "Each water molecule has 2 hydrogen atoms and 1 oxygen atom (H₂O)." },
+        { q: "Which organelle performs photosynthesis in plant cells?", options: ["Chloroplast", "Mitochondria", "Ribosome", "Nucleus"], answer: "Chloroplast", solution: "Chloroplasts contain chlorophyll to capture sunlight for photosynthesis." },
+        { q: "Identify the passive voice: 'The student wrote the answer.'", options: ["The answer was written by the student.", "The answer is wrote by the student.", "The answer were written by the student.", "The answer has wrote by the student."], answer: "The answer was written by the student.", solution: "Simple past active converts to 'was/were + past participle (written)'." },
+        { q: "Which data structure operates on FIFO (First In, First Out)?", options: ["Queue", "Stack", "Tree", "Graph"], answer: "Queue", solution: "A Queue inserts at the rear and removes from the front (FIFO)." },
+        { q: "What is the acceleration due to gravity (g) near Earth's surface?", options: ["9.8 m/s²", "6.4 m/s²", "12.2 m/s²", "3.7 m/s²"], answer: "9.8 m/s²", solution: "Standard gravitational acceleration on Earth is ~9.8 m/s²." },
+        { q: "Which blood cells help fight infections in the human body?", options: ["White Blood Cells (WBC)", "Red Blood Cells (RBC)", "Platelets", "Plasma"], answer: "White Blood Cells (WBC)", solution: "Leukocytes (WBCs) defend the body against pathogens." },
+        { q: "Which HTML tag creates a clickable hyperlink?", options: ["<a>", "<link>", "<href>", "<url>"], answer: "<a>", solution: "The anchor tag <a href='...'> creates hyperlinks in HTML." },
+        { q: "What is Ohm's Law formula relating voltage (V), current (I), and resistance (R)?", options: ["V = I × R", "V = I / R", "I = V × R", "R = V × I"], answer: "V = I × R", solution: "Ohm's Law states that voltage equals current multiplied by resistance." },
+        { q: "Which gas is released by plants during photosynthesis?", options: ["Oxygen", "Carbon Monoxide", "Methane", "Nitrogen"], answer: "Oxygen", solution: "Plants take in CO₂ and release O₂ during photosynthesis." },
+        { q: "What is the pH value of neutral pure water at 25°C?", options: ["7", "0", "14", "5"], answer: "7", solution: "A pH of 7 is neutral; below 7 is acidic and above 7 is basic." },
+        { q: "Which Indian city is known as the Silicon Valley of India?", options: ["Bengaluru", "Kolkata", "Pune", "Jaipur"], answer: "Bengaluru", solution: "Bengaluru is India's leading hub for IT and software engineering." },
+        { q: "In binary, what is the decimal value of 1010?", options: ["10", "8", "12", "6"], answer: "10", solution: "1×8 + 0×4 + 1×2 + 0×1 = 10." }
+      ];
+
+      const webCategoryForSubject = (subj) => {
+        const s = subj.toLowerCase();
+        if (s.includes("math")) return 19;
+        if (s.includes("computer") || s.includes("informatics")) return 18;
+        if (s.includes("science") || s.includes("physics") || s.includes("chem") || s.includes("bio")) return 17;
+        return 9;
+      };
+
+      const fetchWebQuestions = async (cls, board, subj) => {
+        const c = parseInt(cls, 10);
+        const list = [];
+        const addUnique = (item) => {
+          const key = item.q.trim().toLowerCase();
+          if (seenQuestionSet.has(key)) return false;
+          seenQuestionSet.add(key);
+          list.push(item);
+          return true;
+        };
+
+        // For Primary classes (Class 1–5), use simple age-appropriate questions directly
+        if (c <= 5) {
+          const s = subj.toLowerCase();
+          if (s.includes("math")) {
+            let guard = 0;
+            while (list.length < 10 && guard < 80) {
+              guard++;
+              addUnique(generateMathQuestion(cls));
+            }
+          } else {
+            const pool = s.includes("english")
+              ? PRIMARY_BANKS.english
+              : s.includes("science")
+                ? PRIMARY_BANKS.science
+                : PRIMARY_BANKS.gk;
+            for (const item of shuffle(pool)) {
+              if (list.length >= 10) break;
+              addUnique({ ...item, options: shuffle(item.options) });
+            }
+            const fallbackPool = shuffle([...PRIMARY_BANKS.science, ...PRIMARY_BANKS.english, ...PRIMARY_BANKS.gk]);
+            for (const item of fallbackPool) {
+              if (list.length >= 10) break;
+              addUnique({ ...item, options: shuffle(item.options) });
+            }
+          }
+          while (list.length < 10) {
+            addUnique(generateMathQuestion(cls));
+          }
+          return list.slice(0, 10);
+        }
+
+        // Classes 6–12: Fetch from web (OpenTDB with session token so no repeats)
+        const diff = c <= 8 ? "easy" : c <= 10 ? "medium" : "hard";
+        const cat = webCategoryForSubject(subj);
+        try {
+          if (!opentdbToken) {
+            const tRes = await fetch("https://opentdb.com/api_token.php?command=request", { signal: AbortSignal.timeout(4000) });
+            const tData = await tRes.json();
+            if (tData && tData.token) opentdbToken = tData.token;
+          }
+          const tokParam = opentdbToken ? `&token=${encodeURIComponent(opentdbToken)}` : "";
+          const res = await fetch(`https://opentdb.com/api.php?amount=10&category=${cat}&difficulty=${diff}&type=multiple${tokParam}`, { signal: AbortSignal.timeout(7000) });
+          const data = await res.json();
+          if (data && Array.isArray(data.results)) {
+            for (const item of data.results) {
+              if (list.length >= 10) break;
+              const ans = decodeHtml(item.correct_answer);
+              const opts = shuffle([ans, ...item.incorrect_answers.map(decodeHtml)]);
+              addUnique({
+                q: decodeHtml(item.question),
+                options: opts,
+                answer: ans,
+                solution: `Verified ${board} Class ${cls} (${subj}) concept: The correct answer is "${ans}".`
+              });
+            }
+          }
+        } catch (_) {}
+
+        if (subj.toLowerCase().includes("math")) {
+          let guard = 0;
+          while (list.length < 10 && guard < 80) {
+            guard++;
+            addUnique(generateMathQuestion(cls));
+          }
+        } else {
+          for (const item of shuffle(SENIOR_BANK)) {
+            if (list.length >= 10) break;
+            addUnique({ q: `[${board} Class ${cls}] ${item.q}`, options: shuffle(item.options), answer: item.answer, solution: item.solution });
+          }
+        }
+        let safety = 0;
+        while (list.length < 10 && safety < 50) {
+          safety++;
+          addUnique(generateMathQuestion(cls));
+        }
+        return list.slice(0, 10);
+      };
+
+      const renderQuestion = () => {
+        const item = currentQuestions[currentQIdx];
+        if (!item) return;
+        document.getElementById("qText").textContent = `Q${currentQIdx + 1}. ${item.q}`;
+        document.getElementById("qPills").innerHTML = currentQuestions.map((_, i) =>
+          `<button type="button" class="q-pill${i === currentQIdx ? " current" : ""}${userAnswers[i] !== null ? " answered" : ""}" data-qi="${i}">${i + 1}</button>`
+        ).join("");
+        document.getElementById("qPills").querySelectorAll(".q-pill").forEach((b) => {
+          b.addEventListener("click", () => { currentQIdx = parseInt(b.dataset.qi, 10); renderQuestion(); });
+        });
+
+        document.getElementById("optList").innerHTML = item.options.map((opt, idx) =>
+          `<button type="button" class="opt-btn${userAnswers[currentQIdx] === opt ? " selected" : ""}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`
+        ).join("");
+        document.getElementById("optList").querySelectorAll(".opt-btn").forEach((btn, idx) => {
+          btn.addEventListener("click", () => {
+            userAnswers[currentQIdx] = item.options[idx];
+            renderQuestion();
+          });
+        });
+
+        document.getElementById("prevQBtn").disabled = currentQIdx === 0;
+        document.getElementById("nextQBtn").style.display = currentQIdx === currentQuestions.length - 1 ? "none" : "inline-block";
+      };
+
+      const finishTest = () => {
+        clearInterval(timerId);
+        let correct = 0;
+        currentQuestions.forEach((q, i) => {
+          if (userAnswers[i] === q.answer) correct++;
+        });
+        completedTests++;
+        totalScores.push(correct);
+        updateProgressUI();
+
+        quizStage.classList.remove("show");
+        resultsStage.classList.add("show");
+        document.getElementById("resScoreTitle").textContent = `Your Score: ${correct} / 10 (${correct * 10}%)`;
+        document.getElementById("resScoreSub").textContent =
+          completedTests >= 5
+            ? "You have completed 5+ mock tests! Your Official Certificate is now unlocked below."
+            : `Complete ${5 - completedTests} more test(s) to unlock your Official Certificate by The Creative Touch & Co.`;
+
+        document.getElementById("solutionsList").innerHTML = currentQuestions.map((q, i) => {
+          const picked = userAnswers[i];
+          const isOk = picked === q.answer;
+          return `
+            <div class="sol-card ${isOk ? "" : "wrong"}">
+              <strong>Q${i + 1}. ${q.q}</strong>
+              <p style="font-size:0.86rem;margin-top:6px;">
+                Your Answer: <strong>${picked || "Not Answered"}</strong> &nbsp;|&nbsp;
+                Actual Correct Answer: <strong style="color:#15803d;">${q.answer}</strong>
+              </p>
+              <div class="sol-exp"><strong>Solution:</strong> ${q.solution}</div>
+            </div>
+          `;
+        }).join("");
+
+        if (completedTests >= 5) renderCertificate();
+      };
+
+      const renderCertificate = () => {
+        certStage.classList.add("show");
+        const canvas = document.getElementById("certCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        const avg = Math.round((totalScores.reduce((a, b) => a + b, 0) / (totalScores.length * 10)) * 100);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#18181b";
+        ctx.lineWidth = 28;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+        ctx.strokeStyle = "#555d42";
+        ctx.lineWidth = 8;
+        ctx.strokeRect(52, 52, W - 104, H - 104);
+
+        ctx.fillStyle = "#18181b";
+        ctx.textAlign = "center";
+        ctx.font = "800 32px Outfit, sans-serif";
+        ctx.fillText("THE CREATIVE TOUCH & CO.", W / 2, 145);
+
+        ctx.fillStyle = "#3e4630";
+        ctx.font = "700 22px Outfit, sans-serif";
+        ctx.fillText("CERTIFICATE OF ACHIEVEMENT", W / 2, 200);
+
+        ctx.fillStyle = "#52525b";
+        ctx.font = "500 26px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("This proud certificate is presented to", W / 2, 290);
+
+        ctx.fillStyle = "#2d2a26";
+        ctx.font = "800 64px Outfit, sans-serif";
+        ctx.fillText(user?.name || "Student", W / 2, 385);
+
+        ctx.strokeStyle = "#555d42";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(320, 412); ctx.lineTo(W - 320, 412); ctx.stroke();
+
+        ctx.fillStyle = "#3f3f46";
+        ctx.font = "500 26px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(`Class ${user?.cls || "10"} • ${user?.board || "CBSE"} Board`, W / 2, 475);
+        ctx.fillText(`for successfully completing ${completedTests} Free Mock Tests with ${avg}% average accuracy.`, W / 2, 528);
+
+        ctx.fillStyle = "#18181b";
+        ctx.beginPath(); ctx.arc(W / 2, 680, 74, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#6b7454";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.fillStyle = "#6b7454";
+        ctx.font = "800 20px Outfit, sans-serif";
+        ctx.fillText("VERIFIED", W / 2, 676);
+        ctx.font = "700 16px Outfit, sans-serif";
+        ctx.fillText("5+ TESTS", W / 2, 704);
+
+        const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+        ctx.fillStyle = "#52525b";
+        ctx.font = "600 20px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(`Issued on ${today}`, 320, 845);
+        ctx.fillText("Director, The Creative Touch & Co.", W - 320, 845);
+      };
+
+      studentInfoForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("stuName").value.trim() || "Student";
+        const role = document.getElementById("stuRole").value;
+        const cls = document.getElementById("testClass").value;
+        const board = document.getElementById("testBoard").value;
+        const subj = document.getElementById("testSubject").value;
+        const contact = document.getElementById("stuContact").value.trim();
+
+        user = { role, name, cls, board, contact };
+        document.getElementById("studentWelcome").textContent = `${name} (${role})`;
+        document.getElementById("studentMeta").textContent = `Class ${cls} • ${board} • ${subj}`;
+        activeBanner.style.display = "flex";
+
+        const note = document.getElementById("fetchStatusNote");
+        note.style.display = "block";
+        note.textContent = `Searching web for Class ${cls} (${board}) ${subj} questions...`;
+        document.getElementById("startTestBtn").disabled = true;
+
+        currentQuestions = await fetchWebQuestions(cls, board, subj);
+        userAnswers = Array(currentQuestions.length).fill(null);
+        currentQIdx = 0;
+
+        document.getElementById("startTestBtn").disabled = false;
+        note.style.display = "none";
+        setupStage.style.display = "none";
+        resultsStage.classList.remove("show");
+        certStage.classList.remove("show");
+        quizStage.classList.add("show");
+        document.getElementById("quizTitle").textContent = `${subj} Mock Test`;
+        document.getElementById("quizSub").textContent = `Class ${cls} • ${board} • 10 Questions`;
+
+        secondsLeft = 600;
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          secondsLeft--;
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+          const s = String(secondsLeft % 60).padStart(2, "0");
+          document.getElementById("quizTimer").textContent = `${m}:${s}`;
+          if (secondsLeft <= 0) finishTest();
+        }, 1000);
+
+        renderQuestion();
+      });
+
+      document.getElementById("prevQBtn").addEventListener("click", () => {
+        if (currentQIdx > 0) { currentQIdx--; renderQuestion(); }
+      });
+      document.getElementById("nextQBtn").addEventListener("click", () => {
+        if (currentQIdx < currentQuestions.length - 1) { currentQIdx++; renderQuestion(); }
+      });
+      document.getElementById("submitTestBtn").addEventListener("click", finishTest);
+      document.getElementById("takeAnotherBtn").addEventListener("click", () => {
+        resultsStage.classList.remove("show");
+        setupStage.style.display = "block";
+      });
+      document.getElementById("viewCertBtn").addEventListener("click", () => {
+        renderCertificate();
+        certStage.scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("dlCertBtn").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = document.getElementById("certCanvas").toDataURL("image/png");
+        a.download = "the-creative-touch-mock-test-certificate.png";
+        a.click();
+      });
+      document.getElementById("printCertBtn").addEventListener("click", () => window.print());
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

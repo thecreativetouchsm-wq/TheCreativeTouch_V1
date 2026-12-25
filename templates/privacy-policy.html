@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — 100% Private Browser Tools | The Creative Touch</title>
+  <meta name="description" content="Privacy Policy for The Creative Touch & Co. Learn how our free browser-based PDF Converter, Image Converter, and CV Maker protect your files with zero server uploads." />
+  <meta name="keywords" content="The Creative Touch privacy policy, client-side PDF privacy, image converter privacy, CV maker privacy" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://thecreativetouch.42web.io/privacy-policy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy — 100% Private Browser Tools | The Creative Touch" />
+  <meta property="og:description" content="100% browser-based processing: your PDFs, photos, and resumes never leave your device." />
+  <meta property="og:url" content="https://thecreativetouch.42web.io/privacy-policy.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #000000; --bg-light: #ffffff; --primary: #555d42; --secondary: #555d42;
+      --accent-gold: #6b7454; --accent-indigo: #18181b; --text-dark: #18181b; --text-muted: #52525b;
+      --text-light-muted: #a1a1aa; --border-light: rgba(24, 24, 27, 0.08);
+      --glow-primary: 0 12px 32px rgba(85, 93, 66, 0.34); --nav-height: 76px;
+      --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; color: var(--text-dark); background: var(--bg-light); line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+
+        #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(180deg, #eef2e6 0%, #dce4cc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .ct-cycle-wrap { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+    .ct-cycle-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 3.5px solid rgba(85, 93, 66, 0.16);
+      border-top-color: #555d42; border-right-color: #7c8763;
+      animation: ctCycleSpin 0.95s linear infinite;
+    }
+    .ct-cycle-icon {
+      width: 66px; height: 66px; border-radius: 50%;
+      background: #fbfaf6; border: 1px solid rgba(85, 93, 66, 0.18);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(45, 42, 38, 0.08);
+    }
+    .ct-cycle-icon svg { width: 38px; height: 38px; display: block; }
+    @keyframes ctCycleSpin { to { transform: rotate(360deg); } }
+    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      width: 76px; height: 76px; border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+      display: grid; place-items: center; font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-weight: 800; font-size: 1.7rem; color: #fff;
+      box-shadow: var(--glow-primary); animation: pulseBrand 1.4s infinite ease-in-out;
+    }
+    .loader-bar { width: 180px; height: 4px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+    .loader-bar span { display: block; height: 100%; width: 45%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 99px; animation: loadSlide 1.1s infinite ease-in-out; }
+    @keyframes pulseBrand { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(240%); } }
+
+    header.navbar { position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height); gap: 14px; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, var(--primary), #6b7454 55%, var(--accent-indigo)); display: grid; place-items: center; color: #fff; font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-weight: 800; font-size: 1.12rem; }
+    .brand-text strong { display: block; font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; font-size: 1.06rem; font-weight: 800; line-height: 1.1; }
+    .brand-text span { font-size: 0.65rem; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(24, 24, 27,0.035); border: 1px solid rgba(24, 24, 27,0.05); }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { font-weight: 600; font-size: 0.82rem; color: var(--text-muted); padding: 7px 11px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: all 0.24s ease; }
+    .nav-links > li > a:hover { color: var(--primary); background: rgba(85, 93, 66,0.09); }
+    .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 0; width: 256px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 22px 52px rgba(24, 24, 27,0.16); border: 1px solid var(--border-light); opacity: 0; visibility: hidden; transform: translateY(10px); transition: var(--transition); z-index: 950; }
+    .dropdown-menu::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+    .nav-links li:hover .dropdown-menu, .nav-links li:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-menu a { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 10px; font-size: 0.83rem; font-weight: 500; }
+    .dropdown-menu a:hover { background: rgba(85, 93, 66,0.1); color: var(--primary); }
+    .dropdown-menu a.dropdown-all { font-weight: 700; color: var(--primary); border-bottom: 1px solid var(--border-light); margin-bottom: 4px; padding-bottom: 9px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 99px; font-weight: 600; font-size: 0.88rem; background: linear-gradient(135deg, var(--primary), #6b7454); color: #fff; box-shadow: var(--glow-primary); }
+    .mobile-toggle { display: none; width: 42px; height: 42px; border-radius: 12px; background: rgba(24, 24, 27,0.05); place-items: center; }
+    @media (max-width: 1120px) {
+      .nav-links { display: none; position: fixed; top: var(--nav-height); left: 16px; right: 16px; flex-direction: column; align-items: stretch; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(24, 24, 27,0.18); z-index: 999; max-height: calc(100vh - 88px); overflow-y: auto; }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { width: 100%; justify-content: space-between; padding: 11px 14px; }
+      .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; width: 100%; border: none; padding-left: 14px; background: rgba(24, 24, 27,0.02); }
+      .mobile-toggle { display: grid; }
+    }
+
+    .legal-hero { background: linear-gradient(125deg, #18181b 0%, #18181b 60%, #27272a 100%); color: #fff; padding: 48px 0; }
+    .legal-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 10px; }
+    .legal-hero p { color: #d4d4d8; max-width: 680px; }
+    .legal-body { padding: 48px 0 64px; }
+    .legal-card { background: #fff; border-radius: 22px; padding: 34px; border: 1px solid var(--border-light); box-shadow: 0 14px 36px rgba(24, 24, 27,0.06); max-width: 900px; margin: 0 auto; }
+    .legal-card h2 { font-size: 1.25rem; margin: 22px 0 8px; color: var(--text-dark); }
+    .legal-card h2:first-child { margin-top: 0; }
+    .legal-card p { color: var(--text-muted); margin-bottom: 12px; text-align: justify; }
+
+    footer { background: #000000; color: var(--text-light-muted); padding: 26px 0 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .footer-grid { display: grid; grid-template-columns: 1.1fr 0.9fr 1fr 1fr; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .container { padding: 0 16px; } .footer-grid { grid-template-columns: 1fr; } .legal-card { padding: 22px 18px; } .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; } }
+    .footer-col h4 { color: #fff; font-size: 0.9rem; margin-bottom: 8px; }
+    .footer-links { display: flex; flex-direction: column; gap: 5px; font-size: 0.81rem; }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-bottom { padding-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: #71717a; }
+    .footer-legal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .footer-legal-links a { color: #a1a1aa; font-weight: 500; }
+    .footer-legal-links a:hover { color: var(--primary); }
+  
+    .nav-logo-img {
+      height: 58px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .footer-logo-img {
+      height: 92px;
+      max-width: 100%;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(73%) sepia(88%) saturate(1100%) hue-rotate(5deg) brightness(102%) contrast(102%);
+    }
+
+    /* Global Century Gothic */
+  html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+  <meta name="title" content="Privacy Policy — 100% Private Browser Tools | The Creative Touch" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+</head>
+<body>
+    <div id="preloader" aria-hidden="true">
+    <div class="ct-cycle-wrap">
+      <div class="ct-cycle-ring"></div>
+      <div class="ct-cycle-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#555d42" stroke-linecap="round">
+            <path d="M16 14 A15 15 0 0 1 36 12" stroke-width="2.4"/>
+            <path d="M40 20 A15 15 0 0 1 39 30" stroke-width="2.4"/>
+            <path d="M12 29 A15 15 0 0 1 13 18" stroke-width="2.4"/>
+            <path d="M18 20 A10 10 0 0 1 35 19" stroke-width="2.4"/>
+            <path d="M16 32 A10 10 0 0 1 15 23" stroke-width="2.4"/>
+            <path d="M21 23 A6 6 0 0 1 31 23" stroke-width="2.2"/>
+          </g>
+          <g transform="rotate(-14 33 36)">
+            <path d="M28 22c0-2.2 3.6-2.2 3.6 0v11.5h2.3c1.6 0 2.7 1.1 2.7 2.6v0.8c1.5 0 2.5 1 2.5 2.4v0.8c1.4 0.1 2.4 1.1 2.4 2.5v5.4c0 5.2-3.9 8.8-9.5 8.8h-3.6c-4.1 0-7.4-2.3-9.6-6.2l-3.4-5.9c-1-1.7 0.5-3.8 2.4-3.1 1.3 0.5 2.5 1.5 3.8 3.2V22Z" fill="#555d42"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <h4 id="loaderLabel" style="display:none;"></h4>
+  </div>
+
+<header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand-logo">
+        <img src="logo.png" alt="The Creative Touch" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#top">Home</a></li>
+        <li>
+          <a href="index.html#products">Products &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="index.html#products" class="dropdown-all">All Products</a>
+            <a href="index.html#products">Logos &amp; Branding</a>
+            <a href="index.html#products">Flex, Posters &amp; Flyers</a>
+            <a href="index.html#products">Invitation &amp; Business Cards</a>
+            <a href="index.html#catalog">EN &amp; BN Catalog</a>
+          </div>
+        </li>
+        <li><a href="cv-maker.html">CV Maker</a></li>
+        <li><a href="index.html#games-zone">Games</a></li>
+        <li><a href="index.html#blogs-news">Blogs &amp; News</a></li>
+        <li>
+          <a href="pdf-tools.html">PDF Converter &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="pdf-tools.html" class="dropdown-all">All Tools</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="pdf-to-word.html">PDF to Word</a>
+            <a href="pdf-to-jpg.html">PDF to JPG / PNG</a>
+            <a href="images-to-pdf.html">Images to PDF</a>
+          </div>
+        </li>
+        <li>
+          <a href="image-tools.html">Image Converter &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="image-tools.html" class="dropdown-all">All Tools</a>
+            <a href="passport-photo-maker.html">Passport / Stamp Photo</a>
+            <a href="image-format-converter.html">Format Converter</a>
+            <a href="compress-image.html">Compress Image</a>
+            <a href="resize-crop-image.html">Resize &amp; Crop</a>
+            <a href="remove-background.html">Remove Background</a>
+            <a href="blur-face-image.html">Privacy Blur / Pixelate</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn-primary">Let's Create</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <p>Your documents, photos, and personal details stay strictly private — all PDF, Image, and CV tools run 100% locally in your browser.</p>
+    </div>
+  </section>
+
+  <section class="legal-body">
+    <div class="container">
+      <div class="legal-card">
+        <h2>1. Zero Server Uploads for Free Web Tools</h2>
+        <p>All conversions and edits performed in our PDF Converter, Image Converter, Passport Photo Maker, and Free CV Maker happen entirely inside your own browser using client-side JavaScript and HTML5 Canvas. We do not upload, store, or view your PDFs, photos, or resume entries on any remote server.</p>
+
+        <h2>2. Contact &amp; Requirement Inquiries</h2>
+        <p>When you submit your name, phone number, email, or project details through our "Send Your Requirements or Feedback" form or via WhatsApp, that information is used solely to respond to your printing, branding, or informatics inquiry.</p>
+
+        <h2>3. Cookies &amp; Local Storage</h2>
+        <p>We do not sell or share personal data with third parties. Any temporary browser memory used while processing files is cleared automatically when you close or refresh the page.</p>
+
+        <h2>4. Contact Us</h2>
+        <p>For any privacy questions, contact The Creative Touch &amp; Co. at <a href="mailto:thecreativetouch.sm@gmail.com" style="color:var(--primary);font-weight:600;">thecreativetouch.sm@gmail.com</a> or <a href="tel:+917908922050" style="color:var(--primary);font-weight:600;">+91 7908922050</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo"><img src="logo.png" alt="The Creative Touch" class="footer-logo-img" /></div>
+        </div>
+        <div class="footer-col">
+          <h4>Studio &amp; Print</h4>
+          <ul class="footer-links"><li><a href="index.html#about">About Us</a></li><li><a href="index.html#products">Products &amp; Branding</a></li><li><a href="index.html#catalog">EN &amp; BN Design Catalog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Free Web Tools</h4>
+          <ul class="footer-links"><li><a href="pdf-tools.html">PDF Converter Suite</a></li><li><a href="image-tools.html">Image Converter Suite</a></li><li><a href="cv-maker.html">Free CV Maker</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul class="footer-links"><li><a href="tel:+917908922050">+91 7908922050</a></li><li><a href="mailto:thecreativetouch.sm@gmail.com">thecreativetouch.sm@gmail.com</a></li><li><a href="index.html#contact">Send Requirements / Feedback</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="yearNow"></span> The Creative Touch &amp; Co. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="index.html#about">About Us</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    const preloader = document.getElementById('preloader');
+    window.addEventListener('load', () => setTimeout(() => preloader.classList.add('hidden'), 180));
+    window.addEventListener('pageshow', () => preloader.classList.add('hidden'));
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !mobileToggle.contains(e.target)) navLinks.classList.remove('open'); });
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>

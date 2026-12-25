@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Panel | The Creative Touch &amp; Co.</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #000000;
+      --bg-navy: #18181b;
+      --bg-light: #ffffff;
+      --bg-white: #ffffff;
+      --primary: #eab308;
+      --primary-dark: #ca8a04;
+      --text-dark: #18181b;
+      --text-muted: #52525b;
+      --text-light: #ffffff;
+      --text-light-muted: #a1a1aa;
+      --border-light: rgba(24, 24, 27, 0.09);
+      --border-light-strong: rgba(24, 24, 27, 0.16);
+      --shadow-sm: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+      --glow-primary: 0 12px 32px rgba(234, 179, 8, 0.34);
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* LOGIN SCREEN */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.22), transparent 45%),
+                  linear-gradient(135deg, #000000 0%, #18181b 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .login-logo {
+      height: 68px;
+      width: auto;
+      margin: 0 auto 16px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(53%) sepia(93%) saturate(1350%) hue-rotate(15deg) brightness(96%) contrast(98%);
+    }
+    .login-card h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .login-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 22px; }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #facc15);
+      color: #fff;
+      box-shadow: var(--glow-primary);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--bg-navy); color: #fff; }
+    .btn-dark:hover { background: #27272a; }
+    .btn-outline { background: #fff; color: var(--text-dark); border: 1.5px solid var(--border-light-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: rgba(234, 179, 8, 0.12); color: #27272a; }
+    .btn-danger:hover { background: #eab308; color: #fff; }
+
+    /* ADMIN SHELL */
+    .admin-shell {
+      display: none;
+      min-height: 100vh;
+      grid-template-columns: 260px 1fr;
+    }
+    .admin-shell.active { display: grid; }
+
+    .sidebar {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-logo {
+      height: 56px;
+      width: auto;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .sidebar-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(234, 179, 8, 0.14);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-light-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: var(--transition);
+    }
+    .side-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .side-btn.active {
+      background: linear-gradient(135deg, var(--primary), #facc15);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.3);
+    }
+
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-light);
+      place-items: center;
+    }
+
+    .content-wrap { padding: 28px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card span { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card strong { display: block; font-size: 2rem; font-family: 'Outfit', sans-serif; color: var(--text-dark); margin-top: 4px; }
+    .stat-card small { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--text-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .item-list { display: flex; flex-direction: column; gap: 12px; max-height: 600px; overflow-y: auto; }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+    }
+    .item-thumb {
+      width: 64px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #e4e4e7;
+      flex-shrink: 0;
+    }
+    .item-meta { min-width: 0; flex: 1; }
+    .item-meta h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .item-meta p { font-size: 0.8rem; color: var(--text-muted); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(234, 179, 8, 0.14);
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .media-card {
+      background: var(--bg-light);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card img { width: 100%; height: 120px; object-fit: cover; background: #18181b; }
+    .media-card-body { padding: 10px; font-size: 0.78rem; }
+    .media-card-body strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+
+    .serp-preview {
+      background: #fff;
+      border: 1px solid var(--border-light-strong);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .serp-url { font-size: 0.78rem; color: #52525b; margin-bottom: 2px; }
+    .serp-title { font-size: 1.08rem; color: #18181b; font-weight: 700; margin-bottom: 4px; }
+    .serp-desc { font-size: 0.84rem; color: #52525b; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: var(--bg-navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.25s ease; }
+
+    @media (max-width: 960px) {
+      .admin-shell.active { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 260px;
+        z-index: 200;
+      }
+      .sidebar.open { display: flex; }
+      .mobile-menu-btn { display: grid; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .content-wrap { padding: 16px; }
+      .topbar { padding: 12px 16px; }
+      .stats-grid, .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body>
+
+  <!-- ADMIN LOGIN -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img src="../logo.png" alt="The Creative Touch" class="login-logo" />
+      <h1>Studio Admin Control</h1>
+      <p>Manage Blogs, Daily News, Images &amp; SEO Controls for <strong>thecreativetouch.co.in</strong></p>
+
+      <form id="loginForm">
+        <div class="form-group" style="text-align:left;">
+          <label for="adminPass">Admin Passcode</label>
+          <input type="password" id="adminPass" class="field-input" placeholder="Enter passcode (default: admin2026)" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Unlock Admin Dashboard</button>
+      </form>
+      <p id="loginErr" style="color:#27272a;font-size:0.82rem;margin-top:10px;display:none;">Incorrect passcode. Default is <code>admin2026</code>.</p>
+      <div style="margin-top:18px;">
+        <a href="../index.html" style="font-size:0.84rem;font-weight:600;color:var(--primary);">Back to Main Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN SHELL -->
+  <div class="admin-shell" id="adminShell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <img src="../logo.png" alt="The Creative Touch" class="sidebar-logo" />
+        <span class="sidebar-badge">Admin Control</span>
+
+        <nav class="side-nav" id="sideNav">
+          <button class="side-btn active" data-tab="dashboard">Dashboard Overview</button>
+          <button class="side-btn" data-tab="blogs">Blogs Manager</button>
+          <button class="side-btn" data-tab="news">Daily News &amp; Offers</button>
+          <button class="side-btn" data-tab="media">Images &amp; Media</button>
+          <button class="side-btn" data-tab="seo">SEO Controls</button>
+          <button class="side-btn" data-tab="settings">Backup &amp; Passcode</button>
+        </nav>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="../index.html" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">View Live Site</a>
+        <button class="btn btn-danger" id="logoutBtn">Lock / Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <h2 id="pageHeading" style="font-size:1.25rem;">Dashboard Overview</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline" id="exportJsonBtn">Export JSON</button>
+          <a href="../index.html" class="btn btn-primary">Live Site</a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- 1. DASHBOARD -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card"><span>Published Blogs</span><strong id="statBlogs">0</strong><small>Synced to browser</small></div>
+            <div class="stat-card"><span>Daily News</span><strong id="statNews">0</strong><small>Live studio ticker</small></div>
+            <div class="stat-card"><span>Uploaded Images</span><strong id="statMedia">0</strong><small>Media library</small></div>
+            <div class="stat-card"><span>SEO Pages</span><strong id="statSeo">24</strong><small>All URLs indexed</small></div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Quick Actions</h2>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">Publish blogs, daily news alerts, images, and SEO metadata. Changes save automatically to browser storage and reflect on the live site.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button class="btn btn-primary" onclick="switchTab('blogs')">+ New Blog Post</button>
+                <button class="btn btn-dark" onclick="switchTab('news')">+ Post Daily News</button>
+                <button class="btn btn-outline" onclick="switchTab('media')">+ Upload Images</button>
+                <button class="btn btn-outline" onclick="switchTab('seo')">Edit Page SEO</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Recent Daily News &amp; Blogs</h2>
+              <div id="dashRecentList" class="item-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BLOGS MANAGER -->
+        <section class="tab-panel" id="tab-blogs">
+          <div class="panel-grid">
+            <div class="card">
+              <h2 id="blogFormTitle">Publish New Blog</h2>
+              <form id="blogForm">
+                <input type="hidden" id="blogEditId" />
+                <div class="form-group">
+                  <label for="blogTitle">Blog Title *</label>
+                  <input type="text" id="blogTitle" class="field-input" placeholder="e.g. Top 5 Business Card Finishes for 2026" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="blogCat">Category</label>
+                    <select id="blogCat" class="field-select">
+                      <option>Printing &amp; Design</option>
+                      <option>Branding Tips</option>
+                      <option>Web &amp; Informatics</option>
+                      <option>Business Growth</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="blogDate">Publish Date</label>
+                    <input type="date" id="blogDate" class="field-input" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="blogImgFile">Cover Image (Upload or Paste URL)</label>
+                  <input type="file" id="blogImgFile" accept="image/*" class="field-input" style="margin-bottom:8px;" />
+                  <input type="text" id="blogImgUrl" class="field-input" placeholder="or paste image URL (e.g. ../catalog-poster.jpg)" />
+                </div>
+                <div class="form-group">
+                  <label for="blogSummary">Short Excerpt / SEO Description *</label>
+                  <textarea id="blogSummary" rows="2" class="field-textarea" placeholder="2-sentence summary for cards and search engines..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="blogBody">Full Blog Content</label>
+                  <textarea id="blogBody" rows="5" class="field-textarea" placeholder="Write the full article here..."></textarea>
+                </div>
+                <div style="display:flex;gap:10px;">
+                  <button type="submit" class="btn btn-primary" style="flex:1;">Save &amp; Publish Blog</button>
+                  <button type="button" class="btn btn-outline" id="blogResetBtn">Reset</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <h2>All Blog Posts</h2>
+              <div id="blogList" class="item-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DAILY NEWS -->
+        <section class="tab-panel" id="tab-news">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Post Daily News / Studio Offer</h2>
+              <form id="newsForm">
+                <div class="form-group">
+                  <label for="newsHeadline">Headline *</label>
+                  <input type="text" id="newsHeadline" class="field-input" placeholder="e.g. Festive Flex &amp; Banner Printing Offer — 20% Off Bulk Orders" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="newsTag">Badge</label>
+                    <select id="newsTag" class="field-select">
+                      <option>Daily News</option>
+                      <option>Special Offer</option>
+                      <option>Studio Update</option>
+                      <option>New Tool</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="newsDate">Date</label>
+                    <input type="date" id="newsDate" class="field-input" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="newsDetails">Short Details</label>
+                  <textarea id="newsDetails" rows="3" class="field-textarea" placeholder="Brief announcement or offer details..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="newsLink">Optional Target Link</label>
+                  <input type="text" id="newsLink" class="field-input" placeholder="e.g. passport-photo-maker.html or #contact" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Publish Daily News</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2>Published Daily News</h2>
+              <div id="newsList" class="item-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MEDIA LIBRARY -->
+        <section class="tab-panel" id="tab-media">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Upload Image to Media Library</h2>
+              <form id="mediaForm">
+                <div class="form-group">
+                  <label for="mediaFile">Select Image File *</label>
+                  <input type="file" id="mediaFile" accept="image/*" class="field-input" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="mediaTitle">Image Title / Alt Text *</label>
+                    <input type="text" id="mediaTitle" class="field-input" placeholder="e.g. Acrylic Memento Sample" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="mediaCat">Category</label>
+                    <select id="mediaCat" class="field-select">
+                      <option>Banner &amp; Poster</option>
+                      <option>Invitation &amp; Cards</option>
+                      <option>Frames &amp; Mementos</option>
+                      <option>Blog Cover</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Upload &amp; Save Image</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2>Media Library</h2>
+              <div id="mediaGrid" class="media-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SEO CONTROLS -->
+        <section class="tab-panel" id="tab-seo">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Page SEO Controls</h2>
+              <div class="form-group">
+                <label for="seoPageSelect">Select Page URL</label>
+                <select id="seoPageSelect" class="field-select"></select>
+              </div>
+              <div class="form-group">
+                <label for="seoTitle">SEO Meta Title <span id="seoTitleCount">0 / 60</span></label>
+                <input type="text" id="seoTitle" class="field-input" />
+              </div>
+              <div class="form-group">
+                <label for="seoDesc">Meta Description <span id="seoDescCount">0 / 160</span></label>
+                <textarea id="seoDesc" rows="3" class="field-textarea"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="seoKeywords">Keywords (Comma separated)</label>
+                <input type="text" id="seoKeywords" class="field-input" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="seoRobots">Robots</label>
+                  <select id="seoRobots" class="field-select">
+                    <option value="index, follow">index, follow</option>
+                    <option value="noindex, nofollow">noindex, nofollow</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="seoCanonical">Canonical URL</label>
+                  <input type="text" id="seoCanonical" class="field-input" />
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="saveSeoBtn" style="flex:1;">Save SEO Config</button>
+                <button type="button" class="btn btn-outline" id="copySeoTagsBtn">Copy &lt;head&gt; Tags</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Live Google Search Preview</h2>
+              <div class="serp-preview">
+                <div class="serp-url" id="serpUrl">https://thecreativetouch.co.in/</div>
+                <div class="serp-title" id="serpTitle">The Creative Touch &amp; Co.</div>
+                <div class="serp-desc" id="serpDesc">Meta description preview...</div>
+              </div>
+              <h3 style="font-size:1rem;margin-bottom:8px;">Sitemap Generator</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">Download an updated <code>sitemap.xml</code> including all 24 studio &amp; tool URLs.</p>
+              <button type="button" class="btn btn-dark" id="downloadSitemapBtn">Download sitemap.xml</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. BACKUP & PASSCODE -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Change Admin Passcode</h2>
+              <form id="passForm">
+                <div class="form-group">
+                  <label for="newPass">New Passcode</label>
+                  <input type="password" id="newPass" class="field-input" placeholder="Enter new passcode (min 4 chars)" minlength="4" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Update Passcode</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2>Import / Export Backup</h2>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">Export all Blogs, Daily News, Media, and SEO rules as a JSON file, or restore from a previous backup.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-dark" id="exportJsonBtn2">Download Backup JSON</button>
+                <label class="btn btn-outline" style="cursor:pointer;">
+                  Import Backup JSON
+                  <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const STORAGE_KEY = 'tct_admin_data_v1';
+    const PASS_KEY = 'tct_admin_pass_v1';
+    const AUTH_KEY = 'tct_admin_authed_v1';
+
+    const ALL_PAGES = [
+      'index.html', 'cv-maker.html', 'pdf-tools.html', 'image-tools.html',
+      'merge-pdf.html', 'split-pdf.html', 'compress-pdf.html', 'pdf-to-word.html',
+      'pdf-to-jpg.html', 'pdf-to-text.html', 'images-to-pdf.html', 'rotate-pdf.html', 'watermark-pdf.html',
+      'passport-photo-maker.html', 'image-format-converter.html', 'html-svg-to-image.html',
+      'compress-image.html', 'resize-crop-image.html', 'remove-background.html',
+      'watermark-image.html', 'rotate-flip-image.html', 'blur-face-image.html',
+      'disclaimer.html', 'privacy-policy.html'
+    ];
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { blogs: [], news: [], media: [], seo: {} };
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderAll();
+    }
+
+    let state = loadData();
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    // AUTH
+    const loginScreen = document.getElementById('loginScreen');
+    const adminShell = document.getElementById('adminShell');
+    function unlockAdmin() {
+      loginScreen.style.display = 'none';
+      adminShell.classList.add('active');
+      sessionStorage.setItem(AUTH_KEY, '1');
+      renderAll();
+    }
+    if (sessionStorage.getItem(AUTH_KEY) === '1') unlockAdmin();
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const expected = localStorage.getItem(PASS_KEY) || 'admin2026';
+      const entered = document.getElementById('adminPass').value;
+      if (entered === expected) {
+        document.getElementById('loginErr').style.display = 'none';
+        unlockAdmin();
+      } else {
+        document.getElementById('loginErr').style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      adminShell.classList.remove('active');
+      loginScreen.style.display = 'grid';
+      document.getElementById('adminPass').value = '';
+    });
+
+    // TABS & MOBILE MENU
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    window.switchTab = function(tabId) {
+      document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      const activeBtn = document.querySelector(`.side-btn[data-tab="${tabId}"]`);
+      if (activeBtn) document.getElementById('pageHeading').textContent = activeBtn.textContent;
+      sidebar.classList.remove('open');
+    };
+
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // BLOGS
+    const todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('blogDate').value = todayStr;
+    document.getElementById('newsDate').value = todayStr;
+
+    function readCompressedImage(file, maxW = 900) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    document.getElementById('blogForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('blogEditId').value;
+      const file = document.getElementById('blogImgFile').files[0];
+      let image = document.getElementById('blogImgUrl').value.trim();
+      if (file) image = await readCompressedImage(file);
+
+      const post = {
+        id: editId || ('blog_' + Date.now()),
+        title: document.getElementById('blogTitle').value.trim(),
+        category: document.getElementById('blogCat').value,
+        date: document.getElementById('blogDate').value || todayStr,
+        image: image || '../catalog-poster.jpg',
+        summary: document.getElementById('blogSummary').value.trim(),
+        body: document.getElementById('blogBody').value.trim()
+      };
+
+      if (editId) {
+        const idx = state.blogs.findIndex(b => b.id === editId);
+        if (idx !== -1) state.blogs[idx] = post;
+      } else {
+        state.blogs.unshift(post);
+      }
+      saveData(state);
+      e.target.reset();
+      document.getElementById('blogEditId').value = '';
+      document.getElementById('blogDate').value = todayStr;
+      document.getElementById('blogFormTitle').textContent = 'Publish New Blog';
+      showToast('Blog post saved!');
+    });
+
+    document.getElementById('blogResetBtn').addEventListener('click', () => {
+      document.getElementById('blogForm').reset();
+      document.getElementById('blogEditId').value = '';
+      document.getElementById('blogDate').value = todayStr;
+      document.getElementById('blogFormTitle').textContent = 'Publish New Blog';
+    });
+
+    window.editBlog = (id) => {
+      const b = state.blogs.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('blogEditId').value = b.id;
+      document.getElementById('blogTitle').value = b.title;
+      document.getElementById('blogCat').value = b.category;
+      document.getElementById('blogDate').value = b.date;
+      document.getElementById('blogImgUrl').value = b.image;
+      document.getElementById('blogSummary').value = b.summary;
+      document.getElementById('blogBody').value = b.body;
+      document.getElementById('blogFormTitle').textContent = 'Edit Blog Post';
+      switchTab('blogs');
+    };
+
+    window.deleteBlog = (id) => {
+      state.blogs = state.blogs.filter(b => b.id !== id);
+      saveData(state);
+      showToast('Blog post deleted.');
+    };
+
+    // DAILY NEWS
+    document.getElementById('newsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.news.unshift({
+        id: 'news_' + Date.now(),
+        headline: document.getElementById('newsHeadline').value.trim(),
+        tag: document.getElementById('newsTag').value,
+        date: document.getElementById('newsDate').value || todayStr,
+        details: document.getElementById('newsDetails').value.trim(),
+        link: document.getElementById('newsLink').value.trim()
+      });
+      saveData(state);
+      e.target.reset();
+      document.getElementById('newsDate').value = todayStr;
+      showToast('Daily News published!');
+    });
+
+    window.deleteNews = (id) => {
+      state.news = state.news.filter(n => n.id !== id);
+      saveData(state);
+      showToast('News item deleted.');
+    };
+
+    // MEDIA
+    document.getElementById('mediaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('mediaFile').files[0];
+      if (!file) return;
+      const dataUrl = await readCompressedImage(file, 1000);
+      state.media.unshift({
+        id: 'img_' + Date.now(),
+        title: document.getElementById('mediaTitle').value.trim(),
+        category: document.getElementById('mediaCat').value,
+        url: dataUrl
+      });
+      saveData(state);
+      e.target.reset();
+      showToast('Image uploaded to media library!');
+    });
+
+    window.deleteMedia = (id) => {
+      state.media = state.media.filter(m => m.id !== id);
+      saveData(state);
+      showToast('Image removed.');
+    };
+
+    window.copyMediaUrl = (id) => {
+      const m = state.media.find(x => x.id === id);
+      if (m) { navigator.clipboard.writeText(m.url); showToast('Image URL copied!'); }
+    };
+
+    // SEO CONTROLS
+    const seoSelect = document.getElementById('seoPageSelect');
+    ALL_PAGES.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p; opt.textContent = '/' + (p === 'index.html' ? '' : p);
+      seoSelect.appendChild(opt);
+    });
+
+    function loadSeoPage(page) {
+      const cfg = state.seo[page] || {
+        title: page === 'index.html' ? 'The Creative Touch & Co. | Commercial Printing, Branding & Free Tools' : `${page.replace('.html', '').replace(/-/g, ' ')} | The Creative Touch`,
+        desc: 'Free browser-based tools and commercial printing studio by The Creative Touch & Co. (Estd. 2015).',
+        keywords: 'The Creative Touch, printing, branding, PDF converter, image converter',
+        robots: 'index, follow',
+        canonical: `https://thecreativetouch.co.in/${page === 'index.html' ? '' : page}`
+      };
+      document.getElementById('seoTitle').value = cfg.title;
+      document.getElementById('seoDesc').value = cfg.desc;
+      document.getElementById('seoKeywords').value = cfg.keywords;
+      document.getElementById('seoRobots').value = cfg.robots;
+      document.getElementById('seoCanonical').value = cfg.canonical;
+      updateSerpPreview();
+    }
+
+    function updateSerpPreview() {
+      const t = document.getElementById('seoTitle').value;
+      const d = document.getElementById('seoDesc').value;
+      const c = document.getElementById('seoCanonical').value;
+      document.getElementById('seoTitleCount').textContent = `${t.length} / 60`;
+      document.getElementById('seoDescCount').textContent = `${d.length} / 160`;
+      document.getElementById('serpTitle').textContent = t || 'Page Title';
+      document.getElementById('serpDesc').textContent = d || 'Meta description...';
+      document.getElementById('serpUrl').textContent = c || 'https://thecreativetouch.co.in/';
+    }
+
+    seoSelect.addEventListener('change', () => loadSeoPage(seoSelect.value));
+    ['seoTitle', 'seoDesc', 'seoCanonical'].forEach(id => document.getElementById(id).addEventListener('input', updateSerpPreview));
+    loadSeoPage('index.html');
+
+    document.getElementById('saveSeoBtn').addEventListener('click', () => {
+      const page = seoSelect.value;
+      state.seo[page] = {
+        title: document.getElementById('seoTitle').value.trim(),
+        desc: document.getElementById('seoDesc').value.trim(),
+        keywords: document.getElementById('seoKeywords').value.trim(),
+        robots: document.getElementById('seoRobots').value,
+        canonical: document.getElementById('seoCanonical').value.trim()
+      };
+      saveData(state);
+      showToast(`SEO settings saved for ${page}!`);
+    });
+
+    document.getElementById('copySeoTagsBtn').addEventListener('click', () => {
+      const t = document.getElementById('seoTitle').value;
+      const d = document.getElementById('seoDesc').value;
+      const k = document.getElementById('seoKeywords').value;
+      const r = document.getElementById('seoRobots').value;
+      const c = document.getElementById('seoCanonical').value;
+      const snippet = `<title>${t}</title>\n<meta name="description" content="${d}" />\n<meta name="keywords" content="${k}" />\n<meta name="robots" content="${r}" />\n<link rel="canonical" href="${c}" />`;
+      navigator.clipboard.writeText(snippet);
+      showToast('HTML <head> SEO tags copied!');
+    });
+
+    document.getElementById('downloadSitemapBtn').addEventListener('click', () => {
+      const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+      ALL_PAGES.forEach(p => {
+        const loc = `https://thecreativetouch.co.in/${p === 'index.html' ? '' : p}`;
+        lines.push(`  <url><loc>${loc}</loc><priority>${p === 'index.html' ? '1.0' : '0.8'}</priority></url>`);
+      });
+      lines.push('</urlset>');
+      const blob = new Blob([lines.join('\n')], { type: 'application/xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'sitemap.xml'; a.click();
+      showToast('Downloaded sitemap.xml!');
+    });
+
+    // SETTINGS & BACKUP
+    document.getElementById('passForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      localStorage.setItem(PASS_KEY, document.getElementById('newPass').value);
+      e.target.reset();
+      showToast('Admin passcode updated!');
+    });
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'thecreativetouch-admin-backup.json'; a.click();
+      showToast('Exported site-data JSON backup!');
+    }
+    document.getElementById('exportJsonBtn').addEventListener('click', exportBackup);
+    document.getElementById('exportJsonBtn2').addEventListener('click', exportBackup);
+
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        state = { blogs: parsed.blogs || [], news: parsed.news || [], media: parsed.media || [], seo: parsed.seo || {} };
+        saveData(state);
+        showToast('Backup imported successfully!');
+      } catch {
+        showToast('Invalid JSON backup file.');
+      }
+      e.target.value = '';
+    });
+
+    function renderAll() {
+      document.getElementById('statBlogs').textContent = state.blogs.length;
+      document.getElementById('statNews').textContent = state.news.length;
+      document.getElementById('statMedia').textContent = state.media.length;
+
+      document.getElementById('blogList').innerHTML = state.blogs.map(b => `
+        <div class="item-row">
+          <img src="${b.image}" alt="" class="item-thumb" />
+          <div class="item-meta">
+            <span class="tag">${b.category}</span><small style="color:#71717a;">${b.date}</small>
+            <h4>${b.title}</h4>
+            <p>${b.summary}</p>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-outline" style="padding:6px 10px;font-size:0.78rem;" onclick="editBlog('${b.id}')">Edit</button>
+            <button class="btn btn-danger" style="padding:6px 10px;font-size:0.78rem;" onclick="deleteBlog('${b.id}')">&times;</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted);font-size:0.86rem;">No blog posts yet. Publish your first article on the left!</p>';
+
+      document.getElementById('newsList').innerHTML = state.news.map(n => `
+        <div class="item-row">
+          <div class="item-meta">
+            <span class="tag">${n.tag}</span><small style="color:#71717a;">${n.date}</small>
+            <h4>${n.headline}</h4>
+            <p>${n.details}</p>
+          </div>
+          <button class="btn btn-danger" style="padding:6px 10px;font-size:0.78rem;" onclick="deleteNews('${n.id}')">&times;</button>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted);font-size:0.86rem;">No daily news posted yet.</p>';
+
+      document.getElementById('mediaGrid').innerHTML = state.media.map(m => `
+        <div class="media-card">
+          <img src="${m.url}" alt="${m.title}" />
+          <div class="media-card-body">
+            <strong>${m.title}</strong>
+            <span style="color:var(--text-muted);display:block;margin-bottom:6px;">${m.category}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:0.74rem;flex:1;" onclick="copyMediaUrl('${m.id}')">Copy</button>
+              <button class="btn btn-danger" style="padding:4px 8px;font-size:0.74rem;" onclick="deleteMedia('${m.id}')">&times;</button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted);font-size:0.86rem;">No images uploaded yet.</p>';
+
+      const recent = [
+        ...state.news.slice(0, 3).map(n => ({ tag: n.tag, title: n.headline, sub: n.date })),
+        ...state.blogs.slice(0, 3).map(b => ({ tag: b.category, title: b.title, sub: b.date }))
+      ];
+      document.getElementById('dashRecentList').innerHTML = recent.map(r => `
+        <div class="item-row">
+          <div class="item-meta"><span class="tag">${r.tag}</span><h4>${r.title}</h4><p>${r.sub}</p></div>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted);font-size:0.86rem;">No recent posts yet.</p>';
+    }
+  </script>
+</body>
+</html>

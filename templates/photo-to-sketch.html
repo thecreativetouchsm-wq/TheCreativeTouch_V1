@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo JPG to Sketch Converter — The Creative Touch &amp; Co.</title>
+  <meta name="description" content="Convert any JPG, PNG, or WebP photo into Classic Graphite Pencil, Fine Line Art, Charcoal, Colored Pencil, or Artistic Sketch free in your browser. Download JPG or transparent PNG with no background." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <style>
+    :root {
+      --primary: #555d42;
+      --primary-dark: #3e4630;
+      --accent: #6b7454;
+      --bg-light: #fbfaf6;
+      --bg-sage: #eef2e6;
+      --text-dark: #2d2a26;
+      --text-muted: #646058;
+      --border-light: rgba(85, 93, 66, 0.16);
+      --shadow-sm: 0 6px 20px rgba(45, 42, 38, 0.06);
+      --shadow-md: 0 18px 42px rgba(45, 42, 38, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; line-height: 1.22; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #eef2e6 0%, #dce4cc 100%);
+      color: var(--text-dark);
+      padding: 38px 0 44px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #f5f2eb;
+      color: #3e4630;
+      border: 1px solid rgba(85, 93, 66, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: #5c574f; max-width: 740px; margin: 0 auto; font-size: 0.94rem; }
+
+    /* Workspace */
+    .main { flex: 1; padding: 28px 0 56px; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .back-link {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #3e4630;
+      background: #f5f2eb;
+      border: 1px solid rgba(85, 93, 66, 0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .back-link:hover { background: var(--primary); color: #fbfaf6; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(85, 93, 66, 0.45);
+      background: #eef2e6;
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+    .dropzone.dragover { background: #dce4cc; border-color: var(--primary); transform: scale(1.01); }
+    .dropzone strong { display: block; font-size: 0.96rem; margin-bottom: 3px; color: #2d2a26; }
+    .dropzone span { font-size: 0.8rem; color: #5c574f; }
+
+    /* Style Selector Cards */
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .style-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e4e4e7;
+      background: #fafafa;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .style-btn:hover { border-color: var(--primary); background: #f5f2eb; }
+    .style-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fbfaf6;
+      box-shadow: 0 6px 18px rgba(85, 93, 66, 0.25);
+    }
+    .style-btn strong { display: block; font-size: 0.86rem; }
+    .style-btn small { display: block; font-size: 0.74rem; opacity: 0.82; }
+    .style-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(85, 93, 66, 0.14);
+      color: #3e4630;
+      white-space: nowrap;
+    }
+    .style-btn.active .style-tag {
+      background: rgba(251, 250, 246, 0.22);
+      color: #fbfaf6;
+    }
+
+    /* Sliders */
+    .controls-box {
+      background: #fbfaf6;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .ctrl { margin-bottom: 10px; }
+    .ctrl:last-child { margin-bottom: 0; }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #3e4630;
+    }
+    .ctrl input[type="range"] { width: 100%; accent-color: #555d42; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fbfaf6;
+      box-shadow: 0 8px 20px rgba(85, 93, 66, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1.5px solid rgba(85, 93, 66, 0.28);
+    }
+    .btn-outline:hover:not(:disabled) { background: #eef2e6; border-color: var(--primary); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Preview Canvas with Checkerboard for Transparent PNG */
+    .preview-tabs {
+      display: inline-flex;
+      background: #eef2e6;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .prev-tab {
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #5c574f;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .prev-tab.active { background: var(--primary); color: #fbfaf6; }
+
+    .preview-stage {
+      min-height: 360px;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .preview-stage.transparent-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .preview-stage canvas {
+      max-width: 100%;
+      max-height: 480px;
+      border-radius: 10px;
+      display: none;
+    }
+    .preview-empty {
+      color: #646058;
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 30px;
+    }
+    .note-box {
+      margin-top: 12px;
+      background: #eef2e6;
+      border: 1px solid rgba(85, 93, 66, 0.24);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.79rem;
+      color: #3e4630;
+    }
+
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    html, body, h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: 'Century Gothic', 'AppleGothic', 'URW Gothic', sans-serif; }
+  
+  /* Hatched Inline Display Style for Captions & Titles */
+  </style>
+</head>
+<body>
+  <header></header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-pill">100% Free &bull; 5 Artistic Sketch Modes</span>
+      <h1>Photo JPG to <span style="color:#555d42;">Sketch Converter</span></h1>
+      <p>
+        Turn any photo into Classic Graphite Pencil, Fine Line Art, Charcoal Shading, Colored Pastel, or Artistic Etch Sketch directly in your browser. Download as clean JPG or transparent PNG with zero background.
+      </p>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <div class="top-bar">
+        <div class="btn-row">
+          <button class="btn btn-outline" id="sampleBtn" type="button">Try Sample Photo</button>
+        </div>
+        <a href="tools.html" class="back-link">Back to Our Free Tools</a>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT CONTROLS -->
+        <section class="card">
+          <div class="card-title">
+            <span>1. Upload Photo &amp; Choose Sketch Type</span>
+          </div>
+          <p class="card-sub">Runs 100% privately in your browser — your photos are never uploaded to any server.</p>
+
+          <div class="dropzone" id="dropzone">
+            <strong>Click to Upload or Drag &amp; Drop Photo (JPG / PNG / WebP)</strong>
+            <span>Supports portraits, landscapes, products, and pets</span>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+          </div>
+
+          <div class="style-grid" id="styleGrid">
+            <button type="button" class="style-btn active" data-style="graphite">
+              <div>
+                <strong>Classic Graphite Pencil</strong>
+                <small>Soft &amp; realistic hand-drawn pencil shading</small>
+              </div>
+              <span class="style-tag">Realistic</span>
+            </button>
+            <button type="button" class="style-btn" data-style="lineart">
+              <div>
+                <strong>Fine Line Art / Outline Sketch</strong>
+                <small>Crisp architectural &amp; portrait ink outlines</small>
+              </div>
+              <span class="style-tag">Clean Lines</span>
+            </button>
+            <button type="button" class="style-btn" data-style="charcoal">
+              <div>
+                <strong>Charcoal &amp; Dark Shading</strong>
+                <small>Deep expressive charcoal strokes &amp; rich contrast</small>
+              </div>
+              <span class="style-tag">Bold</span>
+            </button>
+            <button type="button" class="style-btn" data-style="colored">
+              <div>
+                <strong>Colored Pencil / Pastel Sketch</strong>
+                <small>Soft artistic color tones with hand-drawn edges</small>
+              </div>
+              <span class="style-tag">Color</span>
+            </button>
+            <button type="button" class="style-btn" data-style="artistic">
+              <div>
+                <strong>Artistic Cross-Hatch &amp; Etch Mode</strong>
+                <small>Stylistic engraving cross-hatch &amp; stipple texture</small>
+              </div>
+              <span class="style-tag">Stylistic</span>
+            </button>
+          </div>
+
+          <div class="controls-box">
+            <div class="ctrl">
+              <label><span>Stroke Softness / Detail</span><span id="detailVal">8</span></label>
+              <input type="range" id="detailRange" min="2" max="24" value="8" />
+            </div>
+            <div class="ctrl">
+              <label><span>Pencil Darkness / Contrast</span><span id="darkVal">125%</span></label>
+              <input type="range" id="darkRange" min="70" max="220" value="125" />
+            </div>
+            <div class="ctrl">
+              <label><span>PNG Transparency Cutoff</span><span id="alphaVal">235</span></label>
+              <input type="range" id="alphaRange" min="180" max="252" value="235" />
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PREVIEW & DOWNLOAD -->
+        <section class="card">
+          <div class="card-title">
+            <span>2. Sketch Preview &amp; Download</span>
+            <div class="preview-tabs">
+              <button type="button" class="prev-tab active" id="viewPaperBtn">Paper (JPG)</button>
+              <button type="button" class="prev-tab" id="viewTransBtn">Transparent (PNG)</button>
+              <button type="button" class="prev-tab" id="viewOrigBtn">Original</button>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-empty" id="previewEmpty">
+              Upload any JPG/PNG photo or click <b>Try Sample Photo</b> to generate your sketch in seconds.
+            </div>
+            <canvas id="outCanvas"></canvas>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="dlPngBtn" disabled>Download PNG (No Background)</button>
+            <button type="button" class="btn btn-outline" id="dlJpgBtn" disabled>Download JPG</button>
+          </div>
+
+          <div class="note-box">
+            <strong>Transparent PNG Tip:</strong> When you click <b>Download PNG (No Background)</b>, all white/light paper areas are automatically converted to full transparency so you can place your sketch cleanly over any design, t-shirt, mug, or poster!
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer></footer>
+
+  <script>
+    (function () {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const sampleBtn = document.getElementById("sampleBtn");
+      const outCanvas = document.getElementById("outCanvas");
+      const previewEmpty = document.getElementById("previewEmpty");
+      const previewStage = document.getElementById("previewStage");
+      const detailRange = document.getElementById("detailRange");
+      const darkRange = document.getElementById("darkRange");
+      const alphaRange = document.getElementById("alphaRange");
+      const detailVal = document.getElementById("detailVal");
+      const darkVal = document.getElementById("darkVal");
+      const alphaVal = document.getElementById("alphaVal");
+      const dlPngBtn = document.getElementById("dlPngBtn");
+      const dlJpgBtn = document.getElementById("dlJpgBtn");
+      const viewPaperBtn = document.getElementById("viewPaperBtn");
+      const viewTransBtn = document.getElementById("viewTransBtn");
+      const viewOrigBtn = document.getElementById("viewOrigBtn");
+
+      let srcImg = null;
+      let activeStyle = "graphite";
+      let viewMode = "paper"; // paper | trans | orig
+
+      // Offscreen canvases for clean export
+      const paperCanvas = document.createElement("canvas");
+      const transCanvas = document.createElement("canvas");
+
+      function loadSrc(src) {
+        const img = new Image();
+        img.onload = () => {
+          srcImg = img;
+          previewEmpty.style.display = "none";
+          outCanvas.style.display = "block";
+          dlPngBtn.disabled = false;
+          dlJpgBtn.disabled = false;
+          processSketch();
+        };
+        img.src = src;
+      }
+
+      function handleFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        const r = new FileReader();
+        r.onload = (e) => loadSrc(e.target.result);
+        r.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      sampleBtn.addEventListener("click", () => {
+        // Generate crisp portrait/object sample on canvas so it works even offline
+        const c = document.createElement("canvas");
+        c.width = 640; c.height = 480;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 640, 480);
+        grad.addColorStop(0, "#dfe6d2");
+        grad.addColorStop(1, "#b8c4a4");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 480);
+        // Sun & hills & cottage illustration
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath(); ctx.arc(490, 110, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#555d42";
+        ctx.beginPath(); ctx.moveTo(0, 340); ctx.quadraticCurveTo(180, 210, 360, 320); ctx.quadraticCurveTo(500, 240, 640, 340); ctx.lineTo(640, 480); ctx.lineTo(0, 480); ctx.fill();
+        ctx.fillStyle = "#fbfaf6";
+        ctx.fillRect(220, 250, 180, 130);
+        ctx.fillStyle = "#7c8763";
+        ctx.beginPath(); ctx.moveTo(200, 255); ctx.lineTo(310, 170); ctx.lineTo(420, 255); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#2d2a26";
+        ctx.fillRect(290, 305, 40, 75);
+        ctx.fillStyle = "#93c5fd";
+        ctx.fillRect(242, 285, 34, 34);
+        ctx.fillRect(344, 285, 34, 34);
+        loadSrc(c.toDataURL("image/png"));
+      });
+
+      function boxBlurGray(gray, w, h, radius) {
+        const out = new Float32Array(w * h);
+        const tmp = new Float32Array(w * h);
+        const r = Math.max(1, Math.round(radius));
+        // Horizontal
+        for (let y = 0; y < h; y++) {
+          let sum = 0;
+          const row = y * w;
+          for (let i = -r; i <= r; i++) sum += gray[row + Math.min(w - 1, Math.max(0, i))];
+          for (let x = 0; x < w; x++) {
+            tmp[row + x] = sum / (2 * r + 1);
+            const addIdx = Math.min(w - 1, x + r + 1);
+            const remIdx = Math.max(0, x - r);
+            sum += gray[row + addIdx] - gray[row + remIdx];
+          }
+        }
+        // Vertical
+        for (let x = 0; x < w; x++) {
+          let sum = 0;
+          for (let i = -r; i <= r; i++) sum += tmp[Math.min(h - 1, Math.max(0, i)) * w + x];
+          for (let y = 0; y < h; y++) {
+            out[y * w + x] = sum / (2 * r + 1);
+            const addIdx = Math.min(h - 1, y + r + 1);
+            const remIdx = Math.max(0, y - r);
+            sum += tmp[addIdx * w + x] - tmp[remIdx * w + x];
+          }
+        }
+        return out;
+      }
+
+      function sobelEdges(gray, w, h) {
+        const edges = new Float32Array(w * h);
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const i = y * w + x;
+            const gx = -gray[i - w - 1] + gray[i - w + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + w - 1] + gray[i + w + 1];
+            const gy = -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1] + gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
+            edges[i] = Math.min(255, Math.sqrt(gx * gx + gy * gy));
+          }
+        }
+        return edges;
+      }
+
+      function processSketch() {
+        if (!srcImg) return;
+        const maxDim = 1080;
+        const scale = Math.min(1, maxDim / Math.max(srcImg.width, srcImg.height));
+        const w = Math.round(srcImg.width * scale);
+        const h = Math.round(srcImg.height * scale);
+
+        paperCanvas.width = w; paperCanvas.height = h;
+        transCanvas.width = w; transCanvas.height = h;
+        outCanvas.width = w; outCanvas.height = h;
+
+        const pCtx = paperCanvas.getContext("2d");
+        pCtx.drawImage(srcImg, 0, 0, w, h);
+        const origData = pCtx.getImageData(0, 0, w, h);
+        const src = origData.data;
+
+        const detail = Number(detailRange.value);
+        const darkness = Number(darkRange.value) / 100;
+        const cutoff = Number(alphaRange.value);
+        detailVal.textContent = String(detail);
+        darkVal.textContent = darkRange.value + "%";
+        alphaVal.textContent = String(cutoff);
+
+        const len = w * h;
+        const gray = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const idx = i * 4;
+          gray[i] = 0.299 * src[idx] + 0.587 * src[idx + 1] + 0.114 * src[idx + 2];
+        }
+
+        const invBlur = new Float32Array(len);
+        const inv = new Float32Array(len);
+        for (let i = 0; i < len; i++) inv[i] = 255 - gray[i];
+        const blurredInv = boxBlurGray(inv, w, h, detail);
+        const edges = sobelEdges(gray, w, h);
+
+        const paperImg = pCtx.createImageData(w, h);
+        const transImg = pCtx.createImageData(w, h);
+        const pd = paperImg.data;
+        const td = transImg.data;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            const idx = i * 4;
+            let r = 255, g = 255, b = 255;
+
+            if (activeStyle === "graphite") {
+              // Color dodge blend: gray / (255 - blurredInv)
+              const denom = Math.max(1, 255 - blurredInv[i]);
+              let v = Math.min(255, (gray[i] * 255) / denom);
+              v = 255 - (255 - v) * darkness;
+              v = Math.max(18, Math.min(255, v));
+              r = g = b = v;
+            } else if (activeStyle === "lineart") {
+              const e = edges[i] * darkness * 1.15;
+              const v = e > (42 - detail) ? Math.max(15, 255 - e * 1.6) : 255;
+              r = g = b = v;
+            } else if (activeStyle === "charcoal") {
+              const denom = Math.max(1, 255 - blurredInv[i]);
+              let dodge = Math.min(255, (gray[i] * 255) / denom);
+              const grain = (((x * 37 + y * 17) % 19) - 9) * 1.8;
+              let v = dodge * 0.72 + (255 - edges[i] * 1.1) * 0.28 + grain;
+              v = 255 - (255 - v) * (darkness * 1.25);
+              v = v < 120 ? v * 0.72 : Math.min(255, v + 12);
+              r = g = b = Math.max(10, Math.min(255, v));
+            } else if (activeStyle === "colored") {
+              const denom = Math.max(1, 255 - blurredInv[i]);
+              let dodge = Math.min(255, (gray[i] * 255) / denom);
+              const shade = Math.max(0.15, Math.min(1, dodge / 255));
+              const edgeDark = Math.max(0, 1 - (edges[i] * darkness) / 360);
+              r = Math.min(255, src[idx] * 0.68 + 255 * 0.32) * (0.45 + 0.55 * shade) * edgeDark;
+              g = Math.min(255, src[idx + 1] * 0.68 + 255 * 0.32) * (0.45 + 0.55 * shade) * edgeDark;
+              b = Math.min(255, src[idx + 2] * 0.68 + 255 * 0.32) * (0.45 + 0.55 * shade) * edgeDark;
+            } else {
+              // Artistic Cross-Hatch & Etch Mode
+              const lum = gray[i];
+              const h1 = ((x + y) % 6 === 0) && lum < 175 ? 1 : 0;
+              const h2 = ((x - y + 6000) % 6 === 0) && lum < 115 ? 1 : 0;
+              const h3 = (y % 4 === 0) && lum < 65 ? 1 : 0;
+              const edgeHit = edges[i] * darkness > 55 ? 1 : 0;
+              const ink = (h1 || h2 || h3 || edgeHit);
+              if (ink) {
+                // Deep artistic olive-charcoal ink
+                r = 45; g = 48; b = 36;
+              } else {
+                r = 255; g = 255; b = 255;
+              }
+            }
+
+            pd[idx] = r; pd[idx + 1] = g; pd[idx + 2] = b; pd[idx + 3] = 255;
+
+            // Transparent PNG version: remove light/white paper background smoothly
+            const lumOut = 0.299 * r + 0.587 * g + 0.114 * b;
+            let alpha = 255;
+            if (lumOut >= cutoff) {
+              alpha = 0;
+            } else if (lumOut > cutoff - 45) {
+              alpha = Math.round(((cutoff - lumOut) / 45) * 255);
+            }
+            td[idx] = r; td[idx + 1] = g; td[idx + 2] = b; td[idx + 3] = alpha;
+          }
+        }
+
+        pCtx.putImageData(paperImg, 0, 0);
+        transCanvas.getContext("2d").putImageData(transImg, 0, 0);
+        renderView();
+      }
+
+      function renderView() {
+        if (!srcImg) return;
+        const oCtx = outCanvas.getContext("2d");
+        oCtx.clearRect(0, 0, outCanvas.width, outCanvas.height);
+        previewStage.classList.toggle("transparent-grid", viewMode === "trans");
+
+        if (viewMode === "orig") {
+          oCtx.drawImage(srcImg, 0, 0, outCanvas.width, outCanvas.height);
+        } else if (viewMode === "trans") {
+          oCtx.drawImage(transCanvas, 0, 0);
+        } else {
+          oCtx.drawImage(paperCanvas, 0, 0);
+        }
+      }
+
+      document.querySelectorAll("#styleGrid .style-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#styleGrid .style-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeStyle = btn.dataset.style;
+          processSketch();
+        });
+      });
+
+      [detailRange, darkRange, alphaRange].forEach((r) => {
+        r.addEventListener("input", processSketch);
+      });
+
+      [
+        [viewPaperBtn, "paper"],
+        [viewTransBtn, "trans"],
+        [viewOrigBtn, "orig"]
+      ].forEach(([btn, mode]) => {
+        btn.addEventListener("click", () => {
+          [viewPaperBtn, viewTransBtn, viewOrigBtn].forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          viewMode = mode;
+          renderView();
+        });
+      });
+
+      dlPngBtn.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = transCanvas.toDataURL("image/png");
+        a.download = `sketch-${activeStyle}-transparent.png`;
+        a.click();
+      });
+
+      dlJpgBtn.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = paperCanvas.toDataURL("image/jpeg", 0.95);
+        a.download = `sketch-${activeStyle}.jpg`;
+        a.click();
+      });
+    })();
+  </script>
+  <script src="global-layout.js"></script>
+</body>
+</html>
